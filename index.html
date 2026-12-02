@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-buttons="pill" data-motion="on">
+<html lang="ru" data-type="software" data-radius="soft" data-buttons="pill" data-motion="on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Menuloom · QR menu builder for cafes and restaurants</title>
-<meta name="description" content="Paste your menu, pick one of 114 templates and print the QR code. Seven languages, WhatsApp orders, free for one menu.">
+<title>Menuloom · Конструктор QR-меню и сайтов для кафе</title>
+<meta name="description" content="Загрузите меню, выберите один из 114 шаблонов и распечатайте QR-код. Семь языков, заказы в WhatsApp, сборка до 3 меню бесплатно.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<meta property="og:title" content="Menuloom · QR menu builder">
-<meta property="og:description" content="Paste your menu, pick one of 114 templates and print the QR code.">
+<meta property="og:title" content="Menuloom · Конструктор QR-меню и сайтов">
+<meta property="og:description" content="Загрузите меню, выберите один из 114 шаблонов и распечатайте QR-код. 7 языков и заказы в WhatsApp.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ecebe7">
@@ -77,7 +77,9 @@
 .qrv::after{content:"";position:absolute;left:0;right:0;height:2px;background:#a3401c;top:0;animation:scan 2.8s ease-in-out infinite;box-shadow:0 0 12px #a3401c}
 @keyframes scan{50%{top:calc(100% - 2px)}}
 .plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gutter)}
-.plans3 .card{display:grid;gap:14px;align-content:start}
+.plans3 .card{display:flex;flex-direction:column;gap:14px}
+.plans3 .card .btn{margin-top:auto;width:100%}
+.plans3 .plan-note{margin:-8px 0 0;font-size:14px;color:var(--muted)}
 .plans3 .price{font:400 44px/1 var(--font-display);letter-spacing:-.03em}
 .plans3 ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 .plans3 li::before{content:"·";margin-right:8px;color:var(--muted)}
@@ -88,13 +90,15 @@
 .lg span:nth-child(2){animation-delay:1s}.lg span:nth-child(3){animation-delay:2s}.lg span:nth-child(4){animation-delay:3s}
 @keyframes lgp{0%,20%{background:var(--ink);color:var(--bg)}25%,100%{background:#fff;color:var(--ink)}}
 .lgt{font:400 22px var(--font-display);letter-spacing:-.02em}
-.hero__pm{margin-top:var(--s-6);flex:1 1 auto;display:flex;align-items:center;justify-content:center}
+main > section.hero.hero--centred{height:auto;min-height:0}
+.hero.hero--centred > .wrap,.hero.hero--centred > .wrap > .hero-text{height:auto;display:flex;flex-direction:column}
+.hero__pm{margin-top:var(--s-7);flex:0 0 auto;display:flex;align-items:flex-start;justify-content:center;width:100%}
 .try{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--gutter);align-items:center}
-.try__ctl{display:grid;gap:22px;align-content:start}.try__k{display:block;font:500 12px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
-.try__chips{display:flex;flex-wrap:wrap;gap:8px}.try__chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px var(--font-text);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.try > *{min-width:0}.try__ctl{display:grid;gap:22px;align-content:start}.try__ctl > div{min-width:0}.try__k{display:block;font:500 12px var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.try__chips{display:flex;flex-wrap:wrap;gap:8px}.try__chips--row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}.try__chip{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px var(--font-text);cursor:pointer;transition:background .2s,color .2s,transform .15s}
 .try__chip:hover{transform:translateY(-1px)}.try__chip.is-on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.try__sw{display:flex;flex-wrap:wrap;gap:10px}.try__dot{width:44px;height:44px;border-radius:12px;border:2px solid transparent;background:linear-gradient(135deg,var(--a) 52%,var(--b) 52%);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .15s}
-.try__dot:hover{transform:translateY(-2px)}.try__dot.is-on{border-color:var(--ink);transform:scale(1.06)}
+.try__sw{display:grid;grid-template-columns:repeat(auto-fill,28px);gap:10px;padding:4px;align-items:center}.try__dot{width:28px;height:28px;padding:0;border-radius:50%;border:0;background:linear-gradient(135deg,var(--a) 52%,var(--b) 52%);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .15s,box-shadow .15s}
+.try__dot:hover{transform:scale(1.08)}.try__dot.is-on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .try__ctl .btn{justify-self:start}.try__ph{display:grid;place-items:center}
 .ph--big{width:320px;height:640px;border-width:10px;border-radius:42px}.ph--big iframe{transform:scale(.769);height:820px;transition:opacity .45s}
 @media (max-width:900px){.try{grid-template-columns:1fr}.try__ph{order:-1}}
@@ -109,19 +113,19 @@
      moment: template sets crossfade in #templates (pausable) -->
 <header class="nav">
   <div class="wrap nav__bar">
-    <a class="skip-link" href="#main">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="Menuloom home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#38450f"/><rect x="8" y="8" width="10" height="10" rx="3" fill="none" stroke="#ecebe7" stroke-width="2"/></svg><span>Menuloom</span></a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#templates">Templates</a></div>
-      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
-      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <a class="nav__logo" href="#top" aria-label="Menuloom — на главную"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#38450f"/><rect x="8" y="8" width="10" height="10" rx="3" fill="none" stroke="#ecebe7" stroke-width="2"/></svg><span>Menuloom</span></a>
+    <nav class="nav__links" aria-label="Основное меню">
+      <div class="nav__item"><a class="nav__link" href="#templates">Шаблоны</a></div>
+      <div class="nav__item"><a class="nav__link" href="#how">Как работает</a></div>
+      <div class="nav__item"><a class="nav__link" href="#features">Возможности</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Тарифы</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="app.html">Sign in</a>
-      <a class="btn btn--primary" href="app.html">Build your menu</a>
+      <a class="nav__link" href="app.html">Войти</a>
+      <a class="btn btn--primary" href="app.html">Собрать меню</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -131,14 +135,14 @@
   <section class="hero hero--centred" id="top" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="#templates"><span>114 templates</span><span class="muted">See them live</span></a>
-        <h1 id="hero-h">QR menus for cafes and restaurants</h1>
-        <p class="hero__lead">Photograph your paper menu, pick a template and print the QR code. Guests read it in seven languages and order through WhatsApp. One menu is free, with WhatsApp orders.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="app.html">Build your menu<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#templates">Browse templates</a></div>
+        <a class="pill" href="#templates"><span>114 шаблонов</span><span class="muted">Посмотреть вживую</span></a>
+        <h1 id="hero-h">QR-меню и сайт для вашего кафе</h1>
+        <p class="hero__lead">Сфотографируйте бумажное меню, выберите шаблон и распечатайте QR-код. Гости читают его на семи языках и заказывают прямо в WhatsApp.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="app.html">Собрать меню<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#templates">Смотреть шаблоны</a></div>
       </div>
       <div class="hero__pm">
-<div class="pm" role="img" aria-label="A paper menu turns into a phone menu">
-  <button class="pm__pause" type="button" aria-label="Pause animation" aria-pressed="false">
+<div class="pm" role="img" aria-label="Бумажное меню превращается в меню на телефоне">
+  <button class="pm__pause" type="button" aria-label="Пауза анимации" aria-pressed="false">
     <svg class="pm__icon-pause" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
       <rect x="3" y="2.5" width="3.5" height="11" rx="1"/>
       <rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/>
@@ -153,16 +157,16 @@
       <div class="pm__scan"></div>
       <div class="pm__paper-rule"></div>
       <div class="pm__paper-head">
-        <div class="pm__paper-title">Kafe Ruta</div>
-        <div class="pm__paper-sub">Daily Menu</div>
+        <div class="pm__paper-title">Кафе Рута</div>
+        <div class="pm__paper-sub">Меню дня</div>
       </div>
 
       <div class="pm__paper-sec">
-        <div class="pm__sec-label">Coffee</div>
+        <div class="pm__sec-label">Кофе</div>
         <div class="pm__row">
           <div class="pm__row-hl"></div>
           <div class="pm__row-inner">
-            <span class="pm__row-name">Espresso</span>
+            <span class="pm__row-name">Эспрессо</span>
             <span class="pm__row-dots"></span>
             <span class="pm__row-price">2,60</span>
           </div>
@@ -170,7 +174,7 @@
         <div class="pm__row">
           <div class="pm__row-hl"></div>
           <div class="pm__row-inner">
-            <span class="pm__row-name">Flat white</span>
+            <span class="pm__row-name">Флэт уайт</span>
             <span class="pm__row-dots"></span>
             <span class="pm__row-price">3,80</span>
           </div>
@@ -178,7 +182,7 @@
         <div class="pm__row">
           <div class="pm__row-hl"></div>
           <div class="pm__row-inner">
-            <span class="pm__row-name">Filter</span>
+            <span class="pm__row-name">Фильтр</span>
             <span class="pm__row-dots"></span>
             <span class="pm__row-price">3,40</span>
           </div>
@@ -186,11 +190,11 @@
       </div>
 
       <div class="pm__paper-sec">
-        <div class="pm__sec-label">Cakes</div>
+        <div class="pm__sec-label">Десерты</div>
         <div class="pm__row">
           <div class="pm__row-hl"></div>
           <div class="pm__row-inner">
-            <span class="pm__row-name">Cheesecake</span>
+            <span class="pm__row-name">Чизкейк</span>
             <span class="pm__row-dots"></span>
             <span class="pm__row-price">4,90</span>
           </div>
@@ -198,7 +202,7 @@
         <div class="pm__row">
           <div class="pm__row-hl"></div>
           <div class="pm__row-inner">
-            <span class="pm__row-name">Carrot cake</span>
+            <span class="pm__row-name">Морковный торт</span>
             <span class="pm__row-dots"></span>
             <span class="pm__row-price">4,50</span>
           </div>
@@ -219,31 +223,38 @@
 
           <div class="pm__p-head">
             <div class="pm__p-brand">
-              <div class="pm__p-title">Kafe Ruta</div>
-              <div class="pm__p-meta">QR Menu</div>
+              <div class="pm__p-title">Кафе Рута</div>
+              <div class="pm__p-meta">QR-меню</div>
             </div>
-            <div class="pm__cart-btn">
-              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 3h1.8l1.4 6.5h6.6l1.3-4.5H4.5"/>
-                <circle cx="6.2" cy="12.5" r="1" fill="currentColor" stroke="none"/>
-                <circle cx="11.2" cy="12.5" r="1" fill="currentColor" stroke="none"/>
-              </svg>
-              <span class="pm__cart-badge">2</span>
+            <div class="pm__p-actions">
+              <div class="pm__phone-qr">
+                <svg viewBox="0 0 21 21" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+                  <path d="M0,0h7v7H0zM1,1v5h5V1zM2,2h3v3H2zM14,0h7v7h-7zM15,1v5h5V1zM16,2h3v3h-3zM0,14h7v7H0zM1,15v5h5v-5zM2,16h3v3H2zM8,6h1v1H8zM10,6h1v1h-1zM12,6h1v1h-1zM6,8h1v1H6zM6,10h1v1H6zM6,12h1v1H6zM8,0h1v1H8zM10,0h2v1h-2zM9,1h1v1H9zM12,1h1v1h-1zM8,2h1v1H8zM10,2h1v1h-1zM12,2h1v1h-1zM9,3h1v1H9zM11,3h1v1h-1zM8,4h2v1H8zM12,4h1v1h-1zM10,5h2v1h-2zM0,8h1v1H0zM2,8h1v1H2zM4,8h1v1H4zM8,8h2v1H8zM11,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM1,9h1v1H1zM3,9h1v1H3zM5,9h1v1H5zM10,9h1v1h-1zM12,9h2v1h-2zM15,9h1v1h-1zM19,9h1v1h-1zM0,10h1v1H0zM4,10h1v1H4zM8,10h2v1H8zM11,10h1v1h-1zM14,10h1v1h-1zM17,10h2v1h-2zM20,10h1v1h-1zM2,11h2v1H2zM5,11h1v1H5zM10,11h1v1h-1zM13,11h1v1h-1zM15,11h2v1h-2zM19,11h1v1h-1zM1,12h1v1H1zM4,12h1v1H4zM8,12h1v1H8zM11,12h2v1h-2zM14,12h1v1h-1zM17,12h1v1h-1zM20,12h1v1h-1zM8,13h1v1H8zM10,13h1v1h-1zM13,13h1v1h-1zM15,13h1v1h-1zM18,13h2v1h-2zM9,14h1v1H9zM11,14h2v1h-2zM14,14h1v1h-1zM16,14h1v1h-1zM20,14h1v1h-1zM8,15h1v1H8zM10,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM17,15h2v1h-2zM9,16h1v1H9zM12,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM19,16h2v1h-2zM8,17h1v1H8zM11,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM18,17h1v1h-1zM9,18h2v1H9zM12,18h1v1h-1zM14,18h1v1h-1zM17,18h1v1h-1zM19,18h2v1h-2zM8,19h1v1H8zM11,19h1v1h-1zM15,19h2v1h-2zM18,19h1v1h-1zM9,20h2v1H9zM13,20h2v1h-2zM17,20h1v1h-1zM19,20h2v1h-2z"/>
+                </svg>
+              </div>
+              <div class="pm__cart-btn">
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h1.8l1.4 6.5h6.6l1.3-4.5H4.5"/>
+                  <circle cx="6.2" cy="12.5" r="1" fill="currentColor" stroke="none"/>
+                  <circle cx="11.2" cy="12.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                <span class="pm__cart-badge">2</span>
+              </div>
             </div>
           </div>
 
           <div class="pm__chips">
-            <span class="pm__chip pm__chip-active">All</span>
-            <span class="pm__chip">Coffee</span>
-            <span class="pm__chip">Cakes</span>
+            <span class="pm__chip pm__chip-active">Все</span>
+            <span class="pm__chip">Кофе</span>
+            <span class="pm__chip">Десерты</span>
           </div>
 
           <div class="pm__cards">
             <div class="pm__card-slot">
               <div class="pm__card">
                 <div class="pm__card-info">
-                  <span class="pm__card-name">Espresso</span>
-                  <span class="pm__card-tag">Strong</span>
+                  <span class="pm__card-name">Эспрессо</span>
+                  <span class="pm__card-tag">Крепкий</span>
                 </div>
                 <span class="pm__card-price">2,60 €</span>
               </div>
@@ -251,8 +262,8 @@
             <div class="pm__card-slot">
               <div class="pm__card">
                 <div class="pm__card-info">
-                  <span class="pm__card-name">Flat white</span>
-                  <span class="pm__card-tag">Milk</span>
+                  <span class="pm__card-name">Флэт уайт</span>
+                  <span class="pm__card-tag">Молоко</span>
                 </div>
                 <span class="pm__card-price">3,80 €</span>
               </div>
@@ -260,8 +271,8 @@
             <div class="pm__card-slot">
               <div class="pm__card">
                 <div class="pm__card-info">
-                  <span class="pm__card-name">Filter</span>
-                  <span class="pm__card-tag">Brew</span>
+                  <span class="pm__card-name">Фильтр</span>
+                  <span class="pm__card-tag">Воронка</span>
                 </div>
                 <span class="pm__card-price">3,40 €</span>
               </div>
@@ -269,8 +280,8 @@
             <div class="pm__card-slot">
               <div class="pm__card">
                 <div class="pm__card-info">
-                  <span class="pm__card-name">Cheesecake</span>
-                  <span class="pm__card-tag">House</span>
+                  <span class="pm__card-name">Чизкейк</span>
+                  <span class="pm__card-tag">Хит</span>
                 </div>
                 <span class="pm__card-price">4,90 €</span>
               </div>
@@ -278,8 +289,8 @@
             <div class="pm__card-slot">
               <div class="pm__card">
                 <div class="pm__card-info">
-                  <span class="pm__card-name">Carrot cake</span>
-                  <span class="pm__card-tag">Spice</span>
+                  <span class="pm__card-name">Морковный торт</span>
+                  <span class="pm__card-tag">Пряный</span>
                 </div>
                 <span class="pm__card-price">4,50 €</span>
               </div>
@@ -287,8 +298,8 @@
           </div>
 
           <div class="pm__cart-bar">
-            <span class="pm__cart-text">2 items · 21,40 €</span>
-            <span class="pm__cart-go">Order</span>
+            <span class="pm__cart-text">2 · 6,40 €</span>
+            <span class="pm__cart-go">Заказать в WhatsApp</span>
           </div>
         </div>
       </div>
@@ -297,18 +308,18 @@
         <svg class="pm__qr-svg" viewBox="0 0 21 21" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
           <path d="M0,0h7v7H0zM1,1v5h5V1zM2,2h3v3H2zM14,0h7v7h-7zM15,1v5h5V1zM16,2h3v3h-3zM0,14h7v7H0zM1,15v5h5v-5zM2,16h3v3H2zM8,6h1v1H8zM10,6h1v1h-1zM12,6h1v1h-1zM6,8h1v1H6zM6,10h1v1H6zM6,12h1v1H6zM8,0h1v1H8zM10,0h2v1h-2zM9,1h1v1H9zM12,1h1v1h-1zM8,2h1v1H8zM10,2h1v1h-1zM12,2h1v1h-1zM9,3h1v1H9zM11,3h1v1h-1zM8,4h2v1H8zM12,4h1v1h-1zM10,5h2v1h-2zM0,8h1v1H0zM2,8h1v1H2zM4,8h1v1H4zM8,8h2v1H8zM11,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM1,9h1v1H1zM3,9h1v1H3zM5,9h1v1H5zM10,9h1v1h-1zM12,9h2v1h-2zM15,9h1v1h-1zM19,9h1v1h-1zM0,10h1v1H0zM4,10h1v1H4zM8,10h2v1H8zM11,10h1v1h-1zM14,10h1v1h-1zM17,10h2v1h-2zM20,10h1v1h-1zM2,11h2v1H2zM5,11h1v1H5zM10,11h1v1h-1zM13,11h1v1h-1zM15,11h2v1h-2zM19,11h1v1h-1zM1,12h1v1H1zM4,12h1v1H4zM8,12h1v1H8zM11,12h2v1h-2zM14,12h1v1h-1zM17,12h1v1h-1zM20,12h1v1h-1zM8,13h1v1H8zM10,13h1v1h-1zM13,13h1v1h-1zM15,13h1v1h-1zM18,13h2v1h-2zM9,14h1v1H9zM11,14h2v1h-2zM14,14h1v1h-1zM16,14h1v1h-1zM20,14h1v1h-1zM8,15h1v1H8zM10,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM17,15h2v1h-2zM9,16h1v1H9zM12,16h1v1h-1zM14,16h1v1h-1zM16,16h1v1h-1zM19,16h2v1h-2zM8,17h1v1H8zM11,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM18,17h1v1h-1zM9,18h2v1H9zM12,18h1v1h-1zM14,18h1v1h-1zM17,18h1v1h-1zM19,18h2v1h-2zM8,19h1v1H8zM11,19h1v1h-1zM15,19h2v1h-2zM18,19h1v1h-1zM9,20h2v1H9zM13,20h2v1h-2zM17,20h1v1h-1zM19,20h2v1h-2z"/>
         </svg>
-        <div class="pm__qr-label">Scan menu</div>
-        <div class="pm__qr-cafe">Kafe Ruta</div>
+        <div class="pm__qr-label">Сканируй меню</div>
+        <div class="pm__qr-cafe">Кафе Рута</div>
       </div>
     </div>
   </div>
 
   <div class="pm__fly-layer" aria-hidden="true">
-    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Espresso</span><span class="pm__fly-price">2,60</span></div>
-    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Flat white</span><span class="pm__fly-price">3,80</span></div>
-    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Filter</span><span class="pm__fly-price">3,40</span></div>
-    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Cheesecake</span><span class="pm__fly-price">4,90</span></div>
-    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Carrot cake</span><span class="pm__fly-price">4,50</span></div>
+    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Эспрессо</span><span class="pm__fly-price">2,60</span></div>
+    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Флэт уайт</span><span class="pm__fly-price">3,80</span></div>
+    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Фильтр</span><span class="pm__fly-price">3,40</span></div>
+    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Чизкейк</span><span class="pm__fly-price">4,90</span></div>
+    <div class="pm__fly"><span class="pm__fly-dot"></span><span class="pm__fly-name">Морковный торт</span><span class="pm__fly-price">4,50</span></div>
   </div>
 </div>
 
@@ -318,14 +329,14 @@
 
   <section class="section" id="templates" aria-labelledby="tpl-h" style="--h:1">
     <div class="wrap">
-      <div class="section-head section-head--row"><div><h2 id="tpl-h">Mix your own look in the template studio</h2><p>Pick a layout, colours and fonts: any combination works. 13 layouts, 114 palettes, 9 font pairs, all readable on a phone in the sun.</p></div>
-        <a class="btn btn--secondary" href="app.html#templates">Open all 114 templates</a></div>
+      <div class="section-head section-head--row"><div><h2 id="tpl-h">Соберите свой стиль в студии шаблонов</h2><p>Выберите раскладку, цвета и шрифты — подойдёт любое сочетание. 13 раскладок, 114 палитр, 15 пар шрифтов — читаются с телефона даже на солнце.</p></div>
+        <a class="btn btn--secondary" href="app.html#templates">Все 114 шаблонов</a></div>
       <div class="try">
         <div class="try__ctl">
-          <div><span class="try__k">Layout</span><div class="try__chips" id="tLay" role="group" aria-label="Layout"></div></div>
-          <div><span class="try__k">Colours</span><div class="try__sw" id="tPal" role="group" aria-label="Colour palette"></div></div>
-          <div><span class="try__k">Fonts</span><div class="try__chips" id="tFont" role="group" aria-label="Fonts"></div></div>
-          <a class="btn btn--primary" href="app.html">Use this look for my menu</a>
+          <div><span class="try__k">Раскладка</span><div class="try__chips try__chips--row" id="tLay" role="group" aria-label="Раскладка"></div></div>
+          <div><span class="try__k">Палитра</span><div class="try__sw" id="tPal" role="group" aria-label="Цветовая палитра"></div></div>
+          <div><span class="try__k">Шрифты</span><div class="try__chips" id="tFont" role="group" aria-label="Шрифты"></div></div>
+          <a class="btn btn--primary" href="app.html">Взять этот стиль для меню</a>
         </div>
         <div class="try__ph"><div class="ph ph--big" id="tPh"></div></div>
       </div>
@@ -334,34 +345,34 @@
 
   <section class="section" id="how" aria-labelledby="how-h" style="--h:1">
     <div class="wrap">
-      <div class="section-head"><h2 id="how-h">From paper menu to QR code in three steps</h2></div>
+      <div class="section-head"><h2 id="how-h">От бумажного меню до QR-кода за три шага</h2></div>
       <div class="grid">
-        <article class="card span-4"><div class="stepv"><pre>Tonkotsu      chashu, egg   14,50
-Spicy miso    chili oil     14,00
-Shoyu veg     tofu          13,00</pre></div><h3>Add your dishes</h3><p>Photograph the paper menu, paste columns from Excel or fill a simple table. Tags like vegan or sold out are one tap.</p></article>
-        <article class="card span-4"><div class="stepv"><div class="sw" id="sw"></div></div><h3>Pick a template</h3><p>Switch template and the phone preview changes at once. Your text stays as it is.</p></article>
-        <article class="card span-4"><div class="stepv"><div class="qrv" id="qrv"></div></div><h3>Print the QR code</h3><p>Download it as a sharp SVG for table cards. Edits go live without a new print.</p></article>
+        <article class="card span-4"><div class="stepv"><pre>Тонкоцу      чашу, яйцо    14,50
+Спайси мисо  масло чили    14,00
+Сёю вег      тофу          13,00</pre></div><h3>Добавьте блюда</h3><p>Сфотографируйте бумажное меню, вставьте столбцы из Excel или заполните таблицу. Метки «веган» и «стоп» ставятся в одно касание.</p></article>
+        <article class="card span-4"><div class="stepv"><div class="sw" id="sw"></div></div><h3>Выберите шаблон</h3><p>Переключайте стиль — превью на телефоне обновляется сразу, а текст вашего меню остаётся на месте.</p></article>
+        <article class="card span-4"><div class="stepv"><div class="qrv" id="qrv"></div></div><h3>Распечатайте QR-код</h3><p>Скачайте чёткий SVG для тейбл-тентов. Меняйте цены и блюда в любое время — перепечатывать QR не нужно.</p></article>
       </div>
     </div>
   </section>
 
   <section class="section" id="features" aria-labelledby="feat-h" style="--h:1">
     <div class="wrap">
-      <div class="section-head"><h2 id="feat-h">What guests and owners get</h2></div>
+      <div class="section-head"><h2 id="feat-h">Что получают гости и владелец</h2></div>
       <div class="grid">
-        <article class="card span-6"><div class="feat-ui"><div class="bub">Hello! I would like to order:<br>2× Tonkotsu — 29,00 €<br>1× Matcha — 4,20 €</div></div><h3>Orders through WhatsApp</h3><p>Guests fill a cart and send it to your WhatsApp as one tidy message with the total.</p></article>
-        <article class="card span-6"><div class="feat-ui"><div class="lg"><span>EN</span><span>UA</span><span>DE</span><span>PL</span></div><div class="lgt">Tonkotsu · Тонкоцу · Tonkotsu-Ramen</div></div><h3>Seven languages on one page</h3><p>English, Ukrainian, German, Polish, Turkish, Vietnamese and Russian, switched by one tap.</p></article>
+        <article class="card span-6"><div class="feat-ui"><div class="bub">Здравствуйте! Хочу заказать:<br>2× Тонкоцу — 29,00 €<br>1× Матча — 4,20 €</div></div><h3>Заказы в WhatsApp</h3><p>Гость собирает корзину и отправляет готовый заказ вам в WhatsApp одним понятным сообщением с итоговой суммой.</p></article>
+        <article class="card span-6"><div class="feat-ui"><div class="lg"><span>RU</span><span>UA</span><span>EN</span><span>DE</span></div><div class="lgt">Тонкоцу · Tonkotsu · Тонкоцу-рамен</div></div><h3>Семь языков на одной странице</h3><p>Русский, украинский, английский, немецкий, польский, турецкий и вьетнамский — переключаются в одно касание.</p></article>
       </div>
     </div>
   </section>
 
   <section class="section" id="pricing" aria-labelledby="price-h" style="--h:1">
     <div class="wrap">
-      <div class="section-head"><h2 id="price-h">Plans for one cafe or a group of branches</h2><p>Sign in with Google. Change plan any time.</p></div>
+      <div class="section-head"><h2 id="price-h">Тарифы для одной кофейни или сети</h2><p>Вход через Google. Сменить тариф можно в любой момент.</p></div>
       <div class="plans3">
-        <article class="card"><h3>Free</h3><div><span class="price">€0</span></div><ul><li>1 menu, 3 languages</li><li>8 templates, 13 layouts, 9 font pairs</li><li>WhatsApp orders from the cart</li><li>Menu from a photo or Excel</li></ul><a class="btn btn--secondary" href="app.html">Start free</a></article>
-        <article class="card"><h3>Pro</h3><div><span class="price">€9</span> <span class="muted">a month or €79 a year</span></div><ul><li>3 menus: main, breakfast, bar</li><li>All 7 languages, all 114 templates</li><li>Sold-out switch from your phone</li><li>No Menuloom mark</li></ul><a class="btn btn--primary" href="app.html#plan">Choose Pro</a></article>
-        <article class="card"><h3>Business</h3><div><span class="price">€29</span> <span class="muted">a month</span></div><ul><li>15 menus for branches</li><li>Your own domain</li><li>A personal website built by our developers, from 149 €</li><li>Priority help</li></ul><a class="btn btn--secondary" href="app.html#plan">Choose Business</a></article>
+        <article class="card card--plan"><h3>Free</h3><div><span class="price">0 €</span></div><ul><li>Собрать до 3 меню и сайтов</li><li>6 раскладок и 6 шрифтов</li><li>Живое превью</li><li>Без публикации</li></ul><a class="btn btn--secondary" href="app.html">Начать бесплатно</a></article>
+        <article class="card card--plan is-featured"><h3>Pro <span class="badge">Выгоднее всего</span></h3><div><span class="price">9 €</span> <span class="muted">/ мес или 79 €/год</span></div><ul><li>Публикация и ссылка</li><li>QR-коды и скачать HTML</li><li>Без надписи Menuloom</li><li>Все 13 раскладок и 15 шрифтов</li><li>Любые свои цвета</li><li>Меню из фото и Excel</li><li>7 языков, аллергены и фильтры</li><li>До 10 меню</li></ul><a class="btn btn--primary" href="app.html#plan">Выбрать Pro</a></article>
+        <article class="card card--plan"><h3>Business</h3><p class="plan-note">Для тех, кто всерьёз</p><div><span class="price">29 €</span> <span class="muted">/ мес или 249 €/год</span></div><ul><li>Всё из Pro</li><li>Эффекты: снег, появление при скролле, параллакс, бегущая строка, видео в шапке, свечение</li><li>Статистика и отзывы гостей</li><li>До 100 меню</li><li>Свой домен (скоро)</li><li>Сайт под ключ от нашей команды со скидкой</li></ul><a class="btn btn--secondary" href="app.html#plan">Выбрать Business</a></article>
       </div>
     </div>
   </section>
@@ -369,14 +380,14 @@ Shoyu veg     tofu          13,00</pre></div><h3>Add your dishes</h3><p>Photogra
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="close-h">Put the new menu on your tables tonight</h2></div>
-    <a class="btn btn--primary btn--xl btn--wide" href="app.html">Build your menu<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    <div class="section-head"><h2 id="close-h">Поставьте новое меню на столы уже сегодня вечером</h2></div>
+    <a class="btn btn--primary btn--xl btn--wide" href="app.html">Собрать меню<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     <div class="grid" style="margin-top:var(--s-8)">
-      <div class="span-4 footer__col"><b>Menuloom</b><p class="muted">QR menu builder for cafes, bars and restaurants.</p></div>
-      <div class="span-2 footer__col"><h3>Product</h3><ul><li><a href="#templates">Templates</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-      <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="https://t.me/mehanik001k">Telegram</a></li><li><a href="https://t.me/mehanik001k">Website for your place</a></li></ul></div>
-      <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
-      <div class="span-4 footer__col" id="terms"><h3>Credits</h3><p class="muted">Palettes from open shadcn registries and daisyUI; menu layouts adapted from WeInc components (MIT).</p></div>
+      <div class="span-4 footer__col"><b>Menuloom</b><p class="muted">Конструктор QR-меню и сайтов для кафе, баров и ресторанов.</p></div>
+      <div class="span-2 footer__col"><h3>Продукт</h3><ul><li><a href="#templates">Шаблоны</a></li><li><a href="#pricing">Тарифы</a></li></ul></div>
+      <div class="span-2 footer__col"><h3>Связь</h3><ul><li><a href="https://t.me/mehanik001k">Telegram</a></li><li><a href="https://t.me/mehanik001k">Сайт под ключ</a></li></ul></div>
+      <div class="span-2 footer__col"><h3>Документы</h3><ul><li><a href="privacy.html">Конфиденциальность</a></li><li><a href="terms.html">Условия</a></li></ul></div>
+      <div class="span-4 footer__col" id="terms"><h3>Материалы</h3><p class="muted">Палитры из открытых реестров shadcn и daisyUI; раскладки меню адаптированы из компонентов WeInc (MIT).</p></div>
     </div>
   </div>
 </footer>
@@ -394,11 +405,13 @@ Shoyu veg     tofu          13,00</pre></div><h3>Add your dishes</h3><p>Photogra
   const LAY = ['list', 'cards', 'grid', ...Object.keys(window.MenuLayouts || {})];
   const PAL = ['espresso', 'sumi', 'smash', 'maison', 'tonic', 'crumb', 'chalk', 'classic', 'dz-coffee', 'dz-retro', 'dz-forest', 'dz-lemonade', 'lib04', 'lib12', 'lib19', 'lib30'].filter(k => T[k]);
   const ph = document.getElementById('tPh');
+  const LAY_RU = { list: 'Список', cards: 'Карточки', grid: 'Сетка', bento: 'Бенто', chalk: 'Меловая', curtain: 'Шторка', magazine: 'Журнал', mask: 'Маска', paper: 'Бумага', poster: 'Постер', slats: 'Рейки', swipe: 'Свайп', tabs: 'Вкладки' };
+  const PAL_RU = { espresso: 'Эспрессо · кофейня', sumi: 'Суми · суши и рамен', smash: 'Смэш · бургерная', maison: 'Мэзон · ресторан', tonic: 'Тоник · коктейль-бар', crumb: 'Крамб · пекарня', chalk: 'Меловая доска', classic: 'Классика на бумаге', 'dz-coffee': 'Кофе', 'dz-retro': 'Ретро', 'dz-forest': 'Лес', 'dz-lemonade': 'Лимонад', lib04: 'Терракота', lib12: 'Шалфей', lib19: 'Олива', lib30: 'Графит' };
   const chip = (k, n, on, attr) => `<button class="try__chip${on ? ' is-on' : ''}" type="button" ${attr}="${k}" aria-pressed="${on}">${n}</button>`;
   const ui = () => {
-    document.getElementById('tLay').innerHTML = LAY.map(l => chip(l, l[0].toUpperCase() + l.slice(1), l === st.layout, 'data-l')).join('');
-    document.getElementById('tPal').innerHTML = PAL.map(k => `<button class="try__dot${k === st.theme ? ' is-on' : ''}" type="button" data-p="${k}" aria-pressed="${k === st.theme}" aria-label="${T[k].label}" style="--a:${T[k].bg};--b:${T[k].accent}"></button>`).join('');
-    document.getElementById('tFont').innerHTML = chip('', 'Template', !st.fonts, 'data-f') + Object.entries(F).map(([k, f]) => chip(k, f.label.split(' + ')[0], st.fonts === k, 'data-f')).join('');
+    document.getElementById('tLay').innerHTML = LAY.map(l => chip(l, LAY_RU[l] || (l[0].toUpperCase() + l.slice(1)), l === st.layout, 'data-l')).join('');
+    document.getElementById('tPal').innerHTML = PAL.map(k => `<button class="try__dot${k === st.theme ? ' is-on' : ''}" type="button" data-p="${k}" aria-pressed="${k === st.theme}" aria-label="${PAL_RU[k] || T[k].label}" style="--a:${T[k].bg};--b:${T[k].accent}"></button>`).join('');
+    document.getElementById('tFont').innerHTML = chip('', 'Из шаблона', !st.fonts, 'data-f') + Object.entries(F).map(([k, f]) => chip(k, f.label.split(' + ')[0], st.fonts === k, 'data-f')).join('');
   };
   const draw = () => { const p = QRDemos.demoProject(st.theme); p.layout = st.layout; if (st.fonts) p.fonts = st.fonts; const old = ph.querySelector('iframe'); const f = document.createElement('iframe'); f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.className = 'is-out'; f.srcdoc = MenuGen.buildMenu(p); ph.appendChild(f); f.onload = () => { requestAnimationFrame(() => f.classList.remove('is-out')); if (old) { old.classList.add('is-out'); setTimeout(() => old.remove(), 500); } }; };
   document.querySelector('.try__ctl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.l) st.layout = b.dataset.l; if (b.dataset.p) st.theme = b.dataset.p; if (b.dataset.f !== undefined) st.fonts = b.dataset.f; ui(); draw(); });

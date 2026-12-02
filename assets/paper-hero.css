@@ -1,3 +1,16 @@
+.hero .pm-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.hero .pm-w__in {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
 .pm,
 .pm *,
 .pm *::before,
@@ -78,14 +91,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(38px, 7vw, 108px);
+  gap: clamp(24px, 5.5vw, 96px);
   width: 100%;
   height: 100%;
 }
 
 .pm__paper {
   position: relative;
-  width: clamp(238px, 27vw, 272px);
+  width: clamp(212px, 26vw, 272px);
   padding: 18px 20px 16px;
   border-radius: 4px;
   background-color: #fbf8f1;
@@ -224,7 +237,7 @@
 .pm__phone {
   position: relative;
   z-index: 2;
-  width: 232px;
+  width: clamp(214px, 24vw, 240px);
   height: 396px;
   padding: 9px;
   border-radius: 32px;
@@ -303,6 +316,31 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #5a6537;
+}
+
+.pm__p-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.pm__phone-qr {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 7px;
+  background-color: #fbf8f1;
+  border: 1px solid rgba(56, 69, 15, 0.22);
+  color: #1d2406;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.pm__phone-qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .pm__cart-btn {
@@ -390,6 +428,8 @@
   line-height: 1.15;
   color: #38450f;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pm__card-tag {
@@ -419,7 +459,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 7px 10px;
+  gap: 6px;
+  padding: 6px 8px;
   border-radius: 11px;
   background-color: #38450f;
   color: #fbf8f1;
@@ -436,18 +477,20 @@
 }
 
 .pm__cart-go {
-  padding: 2px 6px;
+  padding: 3px 7px;
   border-radius: 6px;
-  background-color: #a3401c;
+  background-color: #1f7a44;
   color: #fbf8f1;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
+  white-space: nowrap;
+  will-change: transform, box-shadow;
 }
 
 .pm__qr-card {
   position: relative;
   z-index: 1;
-  width: 112px;
+  width: clamp(92px, 11vw, 112px);
   padding: 10px;
   border-radius: 15px;
   background-color: #fbf8f1;
@@ -536,7 +579,8 @@
 .pm__static .pm__chips,
 .pm__static .pm__card,
 .pm__static .pm__cart-bar,
-.pm__static .pm__qr-card {
+.pm__static .pm__qr-card,
+.pm__static .pm__phone-qr {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
@@ -554,7 +598,8 @@
   .pm__chips,
   .pm__card,
   .pm__cart-bar,
-  .pm__qr-card {
+  .pm__qr-card,
+  .pm__phone-qr {
     opacity: 1 !important;
     transform: translate3d(0, 0, 0) scale(1) !important;
   }
@@ -562,25 +607,32 @@
 
 @media (max-width: 767px) {
   .pm {
-    height: 520px;
-    padding: 12px 10px;
+    height: auto;
+    min-height: 0;
+    padding: 14px 12px 16px;
     border-radius: 18px;
   }
 
   .pm__pause {
-    top: 8px;
-    right: 8px;
+    top: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
   }
 
   .pm__stage {
     flex-direction: column;
-    justify-content: space-between;
-    gap: 8px;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 18px;
+    height: auto;
   }
 
   .pm__paper {
-    width: 224px;
-    padding: 9px 13px 8px;
+    align-self: flex-start;
+    width: min(214px, 72%);
+    margin-left: 2px;
+    padding: 10px 12px 9px;
     transform: rotate(-1.5deg);
   }
 
@@ -624,14 +676,17 @@
   }
 
   .pm__digital {
-    gap: 10px;
-    justify-content: center;
+    align-self: flex-end;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 8px;
     width: 100%;
   }
 
   .pm__phone {
-    width: 198px;
-    height: 312px;
+    width: 212px;
+    height: 328px;
     padding: 7px;
     border-radius: 26px;
   }
@@ -643,7 +698,7 @@
   }
 
   .pm__screen {
-    padding: 16px 8px 8px;
+    padding: 16px 7px 8px;
     border-radius: 20px;
   }
 
@@ -657,6 +712,13 @@
 
   .pm__p-meta {
     font-size: 7.5px;
+  }
+
+  .pm__phone-qr {
+    width: 20px;
+    height: 20px;
+    padding: 2.5px;
+    border-radius: 6px;
   }
 
   .pm__cart-btn {
@@ -689,9 +751,10 @@
   }
 
   .pm__card-info {
+    min-width: 0;
     flex-direction: row;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
 
   .pm__card-name {
@@ -708,28 +771,29 @@
   }
 
   .pm__cart-bar {
-    padding: 6px 8px;
+    padding: 5px 7px;
+    gap: 4px;
     border-radius: 9px;
   }
 
   .pm__cart-text {
-    font-size: 8.5px;
+    font-size: 8px;
   }
 
   .pm__cart-go {
-    font-size: 8px;
-    padding: 2px 5px;
+    font-size: 7.5px;
+    padding: 2.5px 5.5px;
   }
 
   .pm__qr-card {
-    width: 86px;
+    width: 82px;
     padding: 7px;
     border-radius: 12px;
   }
 
   .pm__qr-svg {
-    width: 68px;
-    height: 68px;
+    width: 64px;
+    height: 64px;
     margin-bottom: 5px;
   }
 
