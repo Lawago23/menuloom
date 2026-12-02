@@ -25,10 +25,10 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
 /* вход */
-.auth{min-height:100%;display:grid;grid-template-columns:1fr 1fr}
+.auth{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
 .auth__side{background:var(--olive);color:var(--on);padding:48px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
 .auth__side h2{font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.03em;margin:0;max-width:12ch;position:relative}
-.auth__phones{position:absolute;right:-60px;bottom:-80px;display:flex;gap:18px;transform:rotate(-8deg)}
+.auth__phones{position:absolute;right:-150px;bottom:-200px;display:flex;gap:18px;transform:rotate(-8deg);z-index:0}.auth__side>*:not(.auth__phones){z-index:1;position:relative}.auth__side::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,var(--olive) 38%,transparent 75%);z-index:0;pointer-events:none}
 .auth__phones iframe{width:240px;height:480px;border:8px solid #1d2406;border-radius:34px;background:#fff;pointer-events:none;animation:float 7s ease-in-out infinite}
 .auth__phones iframe:nth-child(2){animation-delay:-3.5s;margin-top:60px}
 @keyframes float{50%{transform:translateY(-14px)}}
@@ -188,7 +188,7 @@ function renderAuth(mode = 'signin') {
   const t = { signin: ['Welcome back', 'Sign in'], signup: ['Create your account', 'Create account'], reset: ['Reset your password', 'Send reset link'] }[mode];
   $('#root').innerHTML = `<div class="auth">
     <aside class="auth__side"><a class="logo" href="index.html" style="color:var(--on);padding:0"><i style="background:var(--on)"></i>Menuloom</a>
-      <h2>Your menu, live on every table in ten minutes.</h2><div class="auth__phones" id="phones"></div><p class="mono" style="color:#bbbfaf;position:relative">90 templates · 7 languages · WhatsApp orders</p></aside>
+      <h2>Your menu, live on every table in ten minutes.</h2><div class="auth__phones" id="phones"></div><p class="mono" style="color:#bbbfaf;position:relative">114 templates · 7 languages · WhatsApp orders</p></aside>
     <main class="auth__main"><form class="auth__box" id="af" novalidate>
       <h1>${t[0]}</h1>
       ${mode === 'reset' ? '<p class="note">We send a link to set a new password.</p>' : `<button class="gbtn" id="google" type="button">${ICON.g}Continue with Google</button><p class="note note--warn" id="gnote" hidden></p><div class="or">or with email</div>`}
@@ -462,7 +462,7 @@ function vTemplates() {
 /* ---------- тариф ---------- */
 function vPlan() {
   const p = plan(), langsMax = Math.max(0, ...MENUS.map(m => m.langs.length));
-  const feats = { free: ['1 menu with 3 languages', '8 templates, all 15 layouts and 9 font pairs', 'WhatsApp orders from the cart', 'Table editor, paste from Excel', 'Publish to your GitHub, QR download', 'Small Menuloom mark'], pro: ['3 menus: main, breakfast, bar', 'All 7 languages', 'All 90 templates and 74 palettes', 'Sold-out switch from your phone', 'No Menuloom mark', '€79 a year: 3 months free'], business: ['15 menus for branches', 'Everything in Pro', 'Your own domain', 'We build your full website: 149 € once', 'Priority help'] };
+  const feats = { free: ['1 menu with 3 languages', '8 templates, all 13 layouts and 9 font pairs', 'WhatsApp orders from the cart', 'Table editor, paste from Excel', 'Publish to your GitHub, QR download', 'Small Menuloom mark'], pro: ['3 menus: main, breakfast, bar', 'All 7 languages', 'All 114 templates and 74 palettes', 'Sold-out switch from your phone', 'No Menuloom mark', '€79 a year: 3 months free'], business: ['15 menus for branches', 'Everything in Pro', 'Your own domain', 'We build your full website: 149 € once', 'Priority help'] };
   $('#view').innerHTML = `<div class="usage">
     <div class="card"><span class="mono">Menus</span><b>${MENUS.length} / ${p.menus}</b><div class="meter${MENUS.length >= p.menus ? ' is-full' : ''}"><i style="width:${Math.min(100, MENUS.length / p.menus * 100)}%"></i></div></div>
     <div class="card"><span class="mono">Languages per menu</span><b>${langsMax} / ${p.langs}</b><div class="meter"><i style="width:${Math.min(100, langsMax / p.langs * 100)}%"></i></div></div>
