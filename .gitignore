@@ -19,3 +19,5 @@ assets/effects/*
 !assets/effects/grain-gradient/
 .taste-skill/
 .DS_Store
+!assets/icons-app/
+!assets/paper-hero.css
