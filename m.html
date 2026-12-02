@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu</title><meta name="robots" content="noindex">
+<style>body{margin:0;font:16px system-ui;display:grid;place-items:center;min-height:100vh;background:#ecebe7;color:#38450f}</style></head>
+<body><p id="msg">Loading menu…</p>
+<script src="js/config.js"></script><script src="js/layouts.js"></script><script src="js/menu-gen.js"></script><script src="js/themes-lib.js"></script><script src="js/core.js"></script>
+<script>
+(async () => {
+  const id = new URLSearchParams(location.search).get('id');
+  const m = id && await QRS.publicMenu(id).catch(() => null);
+  if (!m) { document.getElementById('msg').textContent = 'This menu is not published.'; return; }
+  let h = MenuGen.buildMenu(m);
+  if (m.badge !== false && (!m.plan || m.plan === 'free')) h = h.replace('</footer>', '<p style="margin-top:12px;font-size:12px;opacity:.7">Menu made with <a href="index.html" style="color:inherit">Menuloom</a></p></footer>');
+  document.open(); document.write(h); document.close();
+})();
+</script></body></html>
