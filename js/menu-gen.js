@@ -4,25 +4,25 @@
   const LANGS = {
     de: { name: 'Deutsch', short: 'DE', search: 'Gericht suchen', veg: 'Nur vegetarisch', none: 'Nichts gefunden', call: 'Anrufen',
       allergens: 'Fragen Sie unser Personal nach Allergenen und Zusatzstoffen.', hours: 'Öffnungszeiten', menu: 'Speisekarte',
-      scan: 'Speisekarte scannen', f: { veg: 'vegetarisch', vegan: 'vegan', hot: 'scharf', new: 'neu', top: 'Empfehlung' } },
+      scan: 'Speisekarte scannen', f: { veg: 'vegetarisch', vegan: 'vegan', hot: 'scharf', new: 'neu', top: 'Empfehlung', out: 'ausverkauft' } },
     en: { name: 'English', short: 'EN', search: 'Search dishes', veg: 'Vegetarian only', none: 'Nothing found', call: 'Call',
       allergens: 'Please ask our staff about allergens and additives.', hours: 'Opening hours', menu: 'Menu',
-      scan: 'Scan for the menu', f: { veg: 'vegetarian', vegan: 'vegan', hot: 'spicy', new: 'new', top: 'recommended' } },
+      scan: 'Scan for the menu', f: { veg: 'vegetarian', vegan: 'vegan', hot: 'spicy', new: 'new', top: 'recommended', out: 'sold out' } },
     uk: { name: 'Українська', short: 'UA', search: 'Пошук страви', veg: 'Лише вегетаріанські', none: 'Нічого не знайдено', call: 'Подзвонити',
       allergens: 'Про алергени та добавки запитайте персонал.', hours: 'Години роботи', menu: 'Меню',
-      scan: 'Скануйте меню', f: { veg: 'вегетаріанське', vegan: 'веганське', hot: 'гостре', new: 'новинка', top: 'радимо' } },
+      scan: 'Скануйте меню', f: { veg: 'вегетаріанське', vegan: 'веганське', hot: 'гостре', new: 'новинка', top: 'радимо', out: 'закінчилось' } },
     ru: { name: 'Русский', short: 'RU', search: 'Поиск блюда', veg: 'Только вегетарианские', none: 'Ничего не найдено', call: 'Позвонить',
       allergens: 'Об аллергенах и добавках спросите персонал.', hours: 'Часы работы', menu: 'Меню',
-      scan: 'Сканируйте меню', f: { veg: 'вегетарианское', vegan: 'веганское', hot: 'острое', new: 'новинка', top: 'советуем' } },
+      scan: 'Сканируйте меню', f: { veg: 'вегетарианское', vegan: 'веганское', hot: 'острое', new: 'новинка', top: 'советуем', out: 'закончилось' } },
     tr: { name: 'Türkçe', short: 'TR', search: 'Yemek ara', veg: 'Sadece vejetaryen', none: 'Sonuç yok', call: 'Ara',
       allergens: 'Alerjenler ve katkı maddeleri için personelimize sorun.', hours: 'Çalışma saatleri', menu: 'Menü',
-      scan: 'Menü için tarayın', f: { veg: 'vejetaryen', vegan: 'vegan', hot: 'acı', new: 'yeni', top: 'tavsiye' } },
+      scan: 'Menü için tarayın', f: { veg: 'vejetaryen', vegan: 'vegan', hot: 'acı', new: 'yeni', top: 'tavsiye', out: 'tükendi' } },
     vi: { name: 'Tiếng Việt', short: 'VI', search: 'Tìm món', veg: 'Chỉ món chay', none: 'Không tìm thấy', call: 'Gọi',
       allergens: 'Vui lòng hỏi nhân viên về chất gây dị ứng và phụ gia.', hours: 'Giờ mở cửa', menu: 'Thực đơn',
-      scan: 'Quét để xem thực đơn', f: { veg: 'chay', vegan: 'thuần chay', hot: 'cay', new: 'mới', top: 'gợi ý' } },
+      scan: 'Quét để xem thực đơn', f: { veg: 'chay', vegan: 'thuần chay', hot: 'cay', new: 'mới', top: 'gợi ý', out: 'hết món' } },
     pl: { name: 'Polski', short: 'PL', search: 'Szukaj dania', veg: 'Tylko wegetariańskie', none: 'Nic nie znaleziono', call: 'Zadzwoń',
       allergens: 'O alergeny i dodatki zapytaj obsługę.', hours: 'Godziny otwarcia', menu: 'Menu',
-      scan: 'Zeskanuj menu', f: { veg: 'wegetariańskie', vegan: 'wegańskie', hot: 'ostre', new: 'nowość', top: 'polecamy' } }
+      scan: 'Zeskanuj menu', f: { veg: 'wegetariańskie', vegan: 'wegańskie', hot: 'ostre', new: 'nowość', top: 'polecamy', out: 'wyprzedane' } }
   };
   const ORD = {
     de: { add: 'Hinzufügen', cart: 'Bestellung', total: 'Summe', send: 'Per WhatsApp bestellen', note: 'Hinweis: Adresse, Uhrzeit, Wünsche', empty: 'Noch nichts ausgewählt', close: 'Schließen', hello: 'Hallo! Ich möchte bestellen:' },
@@ -53,8 +53,27 @@
     crumb: { label: 'Crumb · bakery', pro: 1, layout: 'grid', bg: '#fbf4ee', card: '#ffffff', ink: '#3a2a25', muted: '#8a7068', line: '#efdfd5', accent: '#c4553b', onAccent: '#fff',
       head: '"DM Serif Display", Georgia, serif', body: '"DM Sans", system-ui, sans-serif', font: 'family=DM+Serif+Display&family=DM+Sans:wght@400;600' }
   };
+  Object.assign(THEMES, {
+    folio: { ...THEMES.maison, pro: 0, label: 'Folio · magazine', layout: 'magazine' },
+    swipe: { ...THEMES.smash, pro: 0, label: 'Swipe · street food', layout: 'swipe' },
+    dock: { ...THEMES.sumi, pro: 0, label: 'Dock · app tabs', layout: 'tabs' },
+    swiss: { ...THEMES.classic, label: 'Swiss · poster', layout: 'poster', pro: 1, head: '"Unbounded", system-ui, sans-serif', body: '"Onest", system-ui, sans-serif', font: 'family=Unbounded:wght@500;700&family=Onest:wght@400;600' },
+    bento: { ...THEMES.crumb, pro: 0, label: 'Bento · bakery grid', layout: 'bento' }
+  });
+  /* пары шрифтов (все с кириллицей) — любую можно поставить на любой шаблон */
+  const FONTS = {
+    serif: { label: 'Cormorant + Jost', head: '"Cormorant Garamond", Georgia, serif', body: '"Jost", system-ui, sans-serif', font: 'family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500' },
+    playfair: { label: 'Playfair + Manrope', head: '"Playfair Display", Georgia, serif', body: '"Manrope", system-ui, sans-serif', font: 'family=Playfair+Display:wght@600;800&family=Manrope:wght@400;600' },
+    grotesk: { label: 'Unbounded + Onest', head: '"Unbounded", system-ui, sans-serif', body: '"Onest", system-ui, sans-serif', font: 'family=Unbounded:wght@500;700&family=Onest:wght@400;600' },
+    lora: { label: 'Lora + Inter', head: '"Lora", Georgia, serif', body: '"Inter", system-ui, sans-serif', font: 'family=Lora:wght@600;700&family=Inter:wght@400;600' },
+    condensed: { label: 'Oswald + Roboto', head: '"Oswald", Impact, sans-serif', body: '"Roboto", system-ui, sans-serif', font: 'family=Oswald:wght@500;700&family=Roboto:wght@400;500' },
+    soft: { label: 'Comfortaa + Nunito', head: '"Comfortaa", system-ui, sans-serif', body: '"Nunito", system-ui, sans-serif', font: 'family=Comfortaa:wght@600;700&family=Nunito:wght@400;600' },
+    hand: { label: 'Caveat + Nunito', head: '"Caveat", cursive', body: '"Nunito", system-ui, sans-serif', font: 'family=Caveat:wght@600;700&family=Nunito:wght@400;600' },
+    mono: { label: 'JetBrains Mono', head: '"JetBrains Mono", ui-monospace, monospace', body: '"JetBrains Mono", ui-monospace, monospace', font: 'family=JetBrains+Mono:wght@400;700' },
+    rubik: { label: 'Rubik', head: '"Rubik", system-ui, sans-serif', body: '"Rubik", system-ui, sans-serif', font: 'family=Rubik:wght@400;600;800' }
+  };
   const FLAG_ALIASES = { veg: 'veg', vegetarisch: 'veg', v: 'veg', вег: 'veg', vegan: 'vegan', hot: 'hot', scharf: 'hot', spicy: 'hot', острое: 'hot', гостре: 'hot',
-    new: 'new', neu: 'new', новинка: 'new', top: 'top', tipp: 'top', empfehlung: 'top', хит: 'top' };
+    new: 'new', neu: 'new', out: 'out', soldout: 'out', стоп: 'out', новинка: 'new', top: 'top', tipp: 'top', empfehlung: 'top', хит: 'top' };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/đ/g, 'd').replace(/ё/g, 'е');
@@ -102,7 +121,8 @@
   function buildMenu(p) {
     const langs = p.langs.filter(l => LANGS[l]);
     const primary = langs.includes(p.primary) ? p.primary : langs[0];
-    const th = THEMES[p.theme] || THEMES.classic;
+    const th0 = THEMES[p.theme] || THEMES.classic, fp = FONTS[p.fonts];
+    const th = { ...th0, ...(p.layout ? { layout: p.layout } : {}), ...(fp ? { head: fp.head, body: fp.body, font: fp.font } : {}) };
     const LAY = ((root.MenuLayouts || {})[th.layout]) || {};
     const base = parseMenu(p.texts[primary]);
     const tr = Object.fromEntries(langs.map(l => [l, l === primary ? base : parseMenu(p.texts[l] || '')]));
@@ -124,8 +144,8 @@
         const veg = d.flags.includes('veg') || d.flags.includes('vegan');
         const badges = d.flags.map(f => `<span class="badge badge--${f}">${langs.map(l => `<span class="t ${l}">${esc(LANGS[l].f[f])}</span>`).join('')}</span>`).join('');
         const desc = d.desc || langs.some(l => ((tr[l][i] || {}).dishes || [])[j] && tr[l][i].dishes[j].desc);
-        return `<li class="dish${veg ? ' is-veg' : ''}" data-s="${esc(search)}">
-          <div class="dish__top">${d.nr ? `<span class="dish__nr">${esc(d.nr)}</span>` : ''}<h3 class="dish__name">${t(x => x[i].dishes[j].name)}</h3><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">${esc(formatPrice(d.price, p.currency))}</span>${wa && num(d.price) ? `<button class="add" type="button" data-id="${i}-${j}" data-nr="${esc(d.nr)}" data-price="${num(d.price)}" aria-label="+">+</button>` : ''}</div>
+        return `<li class="dish${veg ? ' is-veg' : ''}${d.flags.includes('out') ? ' is-out' : ''}" data-s="${esc(search)}">
+          <div class="dish__top">${d.nr ? `<span class="dish__nr">${esc(d.nr)}</span>` : ''}<h3 class="dish__name">${t(x => x[i].dishes[j].name)}</h3><span class="dish__dots" aria-hidden="true"></span><span class="dish__price">${esc(formatPrice(d.price, p.currency))}</span>${wa && num(d.price) && !d.flags.includes('out') ? `<button class="add" type="button" data-id="${i}-${j}" data-nr="${esc(d.nr)}" data-price="${num(d.price)}" aria-label="+">+</button>` : ''}</div>
           ${desc ? `<p class="dish__desc">${t(x => x[i].dishes[j].desc)}</p>` : ''}${badges ? `<div class="dish__badges">${badges}</div>` : ''}</li>`;
       }).join('');
       return `<section class="sec" style="--i:${Math.min(i,8)}" id="s${i}" aria-label="${esc(s.title)}">${photo}<h2 class="sec__title">${t(x => x[i].title)}</h2><ul class="dishes">${dishes}</ul></section>`;
@@ -207,6 +227,7 @@ input[name=lg]{position:absolute;opacity:0;pointer-events:none}
 .badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .badge--veg,.badge--vegan{color:#2d6a39;border-color:#9cc3a3}
 .badge--hot{color:#b3261e;border-color:#e3a39e}
+.dish.is-out{opacity:.5}.dish.is-out .dish__name{text-decoration:line-through}.badge--out{color:var(--ink);border-color:var(--ink)}
 .badge--top,.badge--new{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
 .none{display:none;padding:40px 0;text-align:center;color:var(--muted)}
 .none.is-on{display:block}
@@ -331,6 +352,6 @@ radios.forEach(function(r){r.addEventListener('change',draw)});draw();` : ''}
 </html>`;
   }
 
-  root.MenuGen = { LANGS, THEMES, parseMenu, buildMenu, checkTranslations, esc, norm };
+  root.MenuGen = { LANGS, THEMES, FONTS, parseMenu, buildMenu, checkTranslations, esc, norm };
   if (typeof module !== 'undefined') module.exports = root.MenuGen;
 })(typeof window !== 'undefined' ? window : globalThis);

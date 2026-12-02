@@ -78,6 +78,7 @@ a.card:hover,.card--link:hover{transform:translateY(-2px);box-shadow:0 14px 30px
 .card h3{margin:0;font-weight:500;font-size:18px;letter-spacing:-.01em}
 .thumb{height:180px;border-radius:10px;overflow:hidden;background:var(--surface);position:relative}
 .thumb iframe{width:390px;height:780px;border:0;transform:scale(.6);transform-origin:0 0;pointer-events:none;position:absolute;left:50%;margin-left:-117px}
+.upsell{background:var(--olive);color:var(--on);border-color:var(--olive)}.upsell .note,.upsell .mono{color:color-mix(in srgb,var(--on) 75%,transparent)}.upsell .btn{background:var(--on);color:var(--olive)}
 .card--new{border-style:dashed;place-items:center;min-height:280px;color:var(--muted);background:transparent}
 .card--new:hover{color:var(--olive);border-color:var(--olive)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--surface);color:var(--muted)}
@@ -123,6 +124,24 @@ a.card:hover,.card--link:hover{transform:translateY(-2px);box-shadow:0 14px 30px
 dialog{border:0;border-radius:18px;padding:24px;max-width:440px;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(20,25,5,.45)}
 .burger{display:none}
+html[data-ui=dark]{--bg:#12150d;--surface:#1a1e13;--card:#1f2418;--ink:#e8ecdc;--olive:#c8d68c;--muted:#a3ab8b;--line:#323a26;--on:#14170f;--warn:#f08a64;color-scheme:dark}
+html[data-ui=dark] .pill--on{background:#2f3a1a;color:#d6e3a0}html[data-ui=dark] .gbtn{background:#1f2418;color:var(--ink)}
+html[data-ui=dark] .input{background:#171b11}html[data-ui=dark] .phone,html[data-ui=dark] .auth__phones iframe{border-color:#05070a}
+.tsec{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--bg)}
+.tsec__t{font-weight:500}.trow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 90px 36px;gap:6px 8px;align-items:center;padding-bottom:8px;border-bottom:1px dashed var(--line)}.trow__f{grid-column:1/-1;order:5}
+.trow .input{min-height:38px;padding:6px 10px;font-size:14px}.trow__f{display:flex;gap:4px;flex-wrap:wrap}
+.flag{height:28px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:12px;cursor:pointer}.flag.is-on{background:var(--olive);color:var(--on);border-color:var(--olive)}
+.ico{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px;color:var(--muted)}.ico:hover{color:var(--warn);border-color:var(--warn)}
+.tsec .row{flex-wrap:nowrap}.tsec .row .input{flex:1}
+.logo-ico{width:40px;height:40px;border-radius:10px;background:var(--surface);display:grid;place-items:center}
+.acc{display:grid;gap:18px}.acc__hero{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.acc__cover{height:120px;display:grid;grid-template-columns:repeat(6,1fr)}.acc__cover i{animation:cov 6s ease-in-out infinite}.acc__cover i:nth-child(2n){animation-delay:-3s}
+@keyframes cov{50%{filter:saturate(1.4) brightness(1.05)}}
+.acc__id{position:relative;z-index:1;display:flex;align-items:center;gap:16px;padding:0 24px 20px;margin-top:-34px}.acc__id h2{margin:30px 0 0;font-weight:400;font-size:26px;letter-spacing:-.02em}
+.ava--xl{width:84px;height:84px;font-size:28px;border:4px solid var(--card)}
+.acc__stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.acc__stats b{font-size:28px;font-weight:400;letter-spacing:-.02em}
+.acc__grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.conn{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.trow{grid-template-columns:1fr 1fr}.trow__f{grid-column:1/-1}.acc__stats{grid-template-columns:1fr 1fr}.acc__grid{grid-template-columns:1fr}}
 @media (max-width:1100px){.ed{grid-template-columns:1fr}.ed__side{position:static}.plans,.usage{grid-template-columns:1fr}}
 @media (max-width:820px){.shell{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .3s var(--ease)}
   .side.is-on{transform:none;box-shadow:0 0 0 100vmax rgba(20,25,5,.4)}.burger{display:inline-flex}.top,.view{padding-left:16px;padding-right:16px}.g2{grid-template-columns:1fr}.me>button span{display:none}.phone{width:300px;height:600px}.phone iframe{transform:scale(.72)}}
@@ -150,6 +169,8 @@ const ICON = {
   tpl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
   plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg>',
   acc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  int: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
   burger: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   g: '<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
 };
@@ -165,7 +186,7 @@ function themeOk(id) { return !T[id].pro || plan().proTemplates; }
 function renderAuth() {
   $('#root').innerHTML = `<div class="auth">
     <aside class="auth__side"><a class="logo" href="index.html" style="color:var(--on);padding:0"><i style="background:var(--on)"></i>Menuloom</a>
-      <h2>Your menu, live on every table in ten minutes.</h2><div class="auth__phones" id="phones"></div><p class="mono" style="color:#bbbfaf;position:relative">85 templates · 7 languages · WhatsApp orders</p></aside>
+      <h2>Your menu, live on every table in ten minutes.</h2><div class="auth__phones" id="phones"></div><p class="mono" style="color:#bbbfaf;position:relative">90 templates · 7 languages · WhatsApp orders</p></aside>
     <main class="auth__main"><div class="auth__box">
       <h1>Sign in</h1><p class="note">Use your Google account. We only read your name, email and photo.</p>
       <button class="gbtn" id="google" type="button">${ICON.g}Continue with Google</button>
@@ -181,21 +202,22 @@ function renderAuth() {
 }
 
 /* ---------- оболочка ---------- */
-const VIEWS = { menus: 'Menus', templates: 'Templates', plan: 'Plan & limits', account: 'Account' };
+const VIEWS = { menus: 'Menus', templates: 'Templates', integrations: 'Integrations', plan: 'Plan & billing', account: 'Account' };
 function renderShell() {
   $('#root').innerHTML = `<div class="shell">
   <aside class="side" id="side"><a class="logo" href="index.html"><i></i>Menuloom</a>
     <nav class="nav" aria-label="Dashboard">
       <a href="#menus" data-v="menus">${ICON.menus}Menus</a><a href="#templates" data-v="templates">${ICON.tpl}Templates</a>
-      <a href="#plan" data-v="plan">${ICON.plan}Plan & limits</a><a href="#account" data-v="account">${ICON.acc}Account</a></nav>
+      <a href="#integrations" data-v="integrations">${ICON.int}Integrations</a><a href="#plan" data-v="plan">${ICON.plan}Plan & billing</a><a href="#account" data-v="account">${ICON.acc}Account</a></nav>
     <div class="side__plan" id="sideplan"></div></aside>
-  <div class="main"><header class="top"><button class="btn btn--ghost btn--sm burger" id="burger" aria-label="Open navigation" aria-expanded="false">${ICON.burger}</button><h1 id="vtitle"></h1><span class="sp"></span>
+  <div class="main"><header class="top"><button class="btn btn--ghost btn--sm burger" id="burger" aria-label="Open navigation" aria-expanded="false">${ICON.burger}</button><h1 id="vtitle"></h1><span class="sp"></span><button class="btn btn--ghost btn--sm" id="uitog" type="button" aria-label="Dark theme" aria-pressed="false">${ICON.moon}</button>
     <div class="me"><button id="mebtn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ava">${U.avatar ? `<img src="${esc(U.avatar)}" alt="">` : initials(U.name)}</span><span>${esc(U.name)}</span></button>
       <div class="pop" id="pop" role="menu"><div class="who"><b>${esc(U.name)}</b><div class="note">${esc(U.email)}</div><div style="margin-top:6px"><span class="pill pill--on">${plan().name}</span></div></div>
         <a href="#account" role="menuitem">Account settings</a><a href="#plan" role="menuitem">Plan & billing</a><button type="button" id="out" role="menuitem">Sign out</button></div></div>
   </header><div id="view"></div></div></div>`;
   $('#mebtn').onclick = e => { e.stopPropagation(); const p = $('#pop'); p.classList.toggle('is-on'); $('#mebtn').setAttribute('aria-expanded', p.classList.contains('is-on')); };
   document.addEventListener('click', () => $('#pop') && $('#pop').classList.remove('is-on'));
+  $('#uitog').onclick = () => { localStorage.setItem('qrs-ui', document.documentElement.dataset.ui === 'dark' ? 'light' : 'dark'); applyUi(); }; applyUi();
   $('#out').onclick = async () => { await QRS.signOut(); U = null; renderAuth(); };
   $('#burger').onclick = () => { const s = $('#side'); s.classList.toggle('is-on'); $('#burger').setAttribute('aria-expanded', s.classList.contains('is-on')); };
   $('#side').addEventListener('click', e => { if (e.target.closest('a')) $('#side').classList.remove('is-on'); });
@@ -212,7 +234,7 @@ function route() {
   $$('.nav a').forEach(a => a.classList.toggle('is-on', a.dataset.v === (view === 'edit' ? 'menus' : view)));
   $('#vtitle').textContent = view === 'edit' ? 'Edit menu' : VIEWS[view];
   const el = $('#view'); el.className = 'view'; void el.offsetWidth;
-  ({ menus: vMenus, templates: vTemplates, plan: vPlan, account: vAccount, edit: () => vEdit(id) })[view]();
+  ({ menus: vMenus, templates: vTemplates, integrations: vIntegrations, plan: vPlan, account: vAccount, edit: () => vEdit(id) })[view]();
 }
 
 /* ---------- меню ---------- */
@@ -221,6 +243,7 @@ function vMenus() {
   $('#view').innerHTML = `<div class="cards">${MENUS.map(m => `<a class="card" href="#edit/${esc(m.id)}"><div class="thumb" data-id="${esc(m.id)}"></div>
       <div class="row"><h3>${esc(m.name)}</h3><span class="sp"></span><span class="pill ${m.published ? 'pill--on' : ''}">${m.published ? 'Live' : 'Draft'}</span></div>
       <span class="note">${esc((T[m.theme] || {}).label || m.theme)} · ${m.langs.map(l => LANGS[l].short).join(' ')} · edited ${new Date(m.updated || Date.now()).toLocaleDateString()}</span></a>`).join('')}
+    <a class="card card--link upsell" href="mailto:hello@menuloom.example?subject=Full%20website"><span class="mono">Done for you</span><h3>Need a full website for your place?</h3><p class="note">We build a site on your own domain with this menu inside, photos, map and booking. 149 € once, ready in 48 hours.</p><span class="btn btn--sm" style="justify-self:start">Ask for a website</span></a>
     <button class="card card--new" id="new" type="button"${full ? ' aria-disabled="true"' : ''}><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <b>${full ? 'Menu limit reached' : 'New menu'}</b><span class="note">${full ? `${p.name} holds ${p.menus} menu${p.menus > 1 ? 's' : ''}. Upgrade for more.` : 'Start from a template, edit the text, print the QR.'}</span></button></div>`;
   $$('.thumb[data-id]').forEach(t => { const m = MENUS.find(x => x.id === t.dataset.id); t.appendChild(previewFrame(m)); });
@@ -228,18 +251,26 @@ function vMenus() {
 }
 async function createMenu(theme) {
   const p = plan(); if (MENUS.length >= p.menus) { toast(`Your ${p.name} plan holds ${p.menus} menu${p.menus > 1 ? 's' : ''}`); location.hash = 'plan'; return; }
-  const m = QRS.newMenu(); if (theme && themeOk(theme)) m.theme = theme; if (!themeOk(m.theme)) m.theme = 'classic';
+  const m = QRS.newMenu(); const pf = LS_get('qrs-pref') || {}; if (pf.cur) m.currency = pf.cur; if (pf.biz) m.name = pf.biz; if (pf.langs) { m.langs = pf.langs.split(','); m.primary = m.langs[0]; m.langs.forEach(l => m.texts[l] = m.texts[l] || ''); } if (theme && themeOk(theme)) m.theme = theme; if (!themeOk(m.theme)) m.theme = 'classic';
   m.langs = m.langs.slice(0, p.langs);
   try { await QRS.saveMenu(m); MENUS.unshift(m); sidePlan(); location.hash = 'edit/' + m.id; } catch (e) { toast('Could not create: ' + e.message); }
 }
 
 /* ---------- редактор ---------- */
+const FLAGS = [['veg', 'Veg'], ['vegan', 'Vegan'], ['hot', 'Spicy'], ['new', 'New'], ['top', 'Top'], ['out', 'Sold out']];
+const LAYOUTS = () => ['list', 'cards', 'grid', ...Object.keys(window.MenuLayouts || {})];
+const toText = secs => secs.map(s => ['## ' + (s.title || 'Section'), ...s.dishes.filter(d => d.name.trim()).map(d => `${d.nr ? d.nr + '. ' : ''}${d.name} | ${d.desc || ''} | ${d.price || ''} | ${(d.flags || []).join(' ')}`.replace(/(\s\|\s*)+$/, ''))].join('\n')).join('\n');
+const liveUrl = m => m.ghUrl || menuUrl(m);
 function vEdit(id) {
   CUR = MENUS.find(m => m.id === id); if (!CUR) { location.hash = 'menus'; return; }
-  const p = plan(), m = CUR; let lang = m.primary;
+  const p = plan(), m = CUR; let lang = m.primary, mode = localStorage.getItem('qrs-edmode') || 'table';
+  const gh = LS_get('qrs-gh');
   $('#view').innerHTML = `<div class="ed"><div class="ed__form">
-    <div class="box"><div class="row"><h2>Template</h2><span class="sp"></span><span class="save" id="save">Saved</span></div>
-      <div class="tplbar"><span class="swatch" id="sw"></span><div><b id="tname"></b><div class="note" id="tlay"></div></div><span class="sp"></span><a class="btn btn--ghost btn--sm" href="#templates">Change template</a></div></div>
+    <div class="box"><div class="row"><h2>Design</h2><span class="sp"></span><span class="save" id="save">Saved</span></div>
+      <div class="tplbar"><span class="swatch" id="sw"></span><div><b id="tname"></b><div class="note">Colour palette</div></div><span class="sp"></span><a class="btn btn--ghost btn--sm" href="#templates">Change palette</a></div>
+      <div class="g2"><div class="field"><label for="f-lay">Layout</label><select class="input" id="f-lay"><option value="">Template default</option>${LAYOUTS().map(l => `<option value="${l}"${m.layout === l ? ' selected' : ''}>${l[0].toUpperCase() + l.slice(1)}</option>`).join('')}</select></div>
+        <div class="field"><label for="f-font">Fonts</label><select class="input" id="f-font"><option value="">Template default</option>${Object.entries(MenuGen.FONTS).map(([k, f]) => `<option value="${k}"${m.fonts === k ? ' selected' : ''}>${f.label}</option>`).join('')}</select></div></div>
+      <p class="note">Any palette works with any layout and any fonts.</p></div>
     <div class="box"><h2>Place</h2>
       <div class="g2"><div class="field"><label for="f-name">Name</label><input class="input" id="f-name" data-k="name"></div>
         <div class="field"><label for="f-tag">Tagline</label><input class="input" id="f-tag" data-k="tag" placeholder="Slow coffee and morning bakes"></div>
@@ -250,49 +281,142 @@ function vEdit(id) {
         <div class="field"><label for="f-cur">Currency</label><select class="input" id="f-cur" data-k="currency">${['€', '₴', '$', '£', 'zł', '₺'].map(c => `<option${c === m.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></div></div></div>
     <div class="box"><div class="row"><h2>Languages</h2><span class="sp"></span><span class="mono">${m.langs.length}/${p.langs} on ${p.name}</span></div>
       <div class="row" id="langs">${Object.keys(LANGS).map(l => `<label class="chk${!m.langs.includes(l) && m.langs.length >= p.langs ? ' is-locked' : ''}"><input type="checkbox" value="${l}"${m.langs.includes(l) ? ' checked' : ''}>${LANGS[l].name}</label>`).join('')}</div></div>
-    <div class="box"><div class="row"><h2>Menu text</h2><span class="sp"></span><div class="tabs" id="ltabs"></div></div>
-      <p class="note">One line per dish: <code>Name | description | price | tags</code>. A section starts with <code>## Title</code>. Tags: veg, vegan, hot, new, top.</p>
-      <textarea class="input" id="f-text" spellcheck="false" aria-label="Menu text"></textarea><p class="note" id="stats"></p></div>
+    <div class="box"><div class="row"><h2>Dishes</h2><span class="sp"></span><div class="tabs" id="ltabs"></div></div>
+      <div class="row"><div class="tabs" role="group" aria-label="Editor mode"><button class="tab" data-mode="table" type="button">Table</button><button class="tab" data-mode="text" type="button">Text</button></div><span class="sp"></span>
+        <button class="btn btn--ghost btn--sm" id="paste" type="button">Paste from Excel or Sheets</button></div>
+      <div id="dishes"></div><p class="note" id="stats"></p></div>
   </div>
   <aside class="ed__side"><div class="phone" id="phone"></div>
     <div class="box"><div class="qrbox"><div id="qr"></div><div style="display:grid;gap:8px">
-      <label class="chk"><input type="checkbox" id="pub"${m.published ? ' checked' : ''}>Published</label>
-      <div class="row"><button class="btn btn--sm" id="dl-svg" type="button">Download QR</button><button class="btn btn--ghost btn--sm" id="copy" type="button">Copy link</button></div>
-      <div class="row"><button class="btn btn--ghost btn--sm" id="dl-html" type="button">Export HTML</button><button class="btn btn--danger btn--sm" id="del" type="button">Delete</button></div></div></div>
+      <div class="note" id="qrnote"></div>
+      <div class="row"><button class="btn btn--sm" id="gh" type="button">${gh ? 'Publish to GitHub' : 'Connect GitHub'}</button><button class="btn btn--ghost btn--sm" id="dl-svg" type="button">Download QR</button></div>
+      <div class="row"><button class="btn btn--ghost btn--sm" id="copy" type="button">Copy link</button><button class="btn btn--ghost btn--sm" id="dl-html" type="button">Export HTML</button><button class="btn btn--danger btn--sm" id="del" type="button">Delete</button></div></div></div>
       ${p.badge ? '<p class="note">Free menus show a small Menuloom mark at the bottom.</p>' : ''}</div></aside></div>`;
   const set = (k, v) => { if (k === 'tag') m.tagline = { ...(m.tagline || {}), [m.primary]: v }; else m[k] = v; changed(); };
   $('#f-name').value = m.name || ''; $('#f-tag').value = (m.tagline || {})[m.primary] || ''; $('#f-hours').value = m.hours || ''; $('#f-addr').value = m.address || ''; $('#f-phone').value = m.phone || ''; $('#f-wa').value = p.whatsapp ? (m.whatsapp || '') : '';
   $$('.ed__form [data-k]').forEach(i => i.addEventListener('input', () => set(i.dataset.k, i.value)));
+  $('#f-lay').onchange = e => { m.layout = e.target.value || undefined; changed(); };
+  $('#f-font').onchange = e => { m.fonts = e.target.value || undefined; changed(); };
   $('#langs').onchange = e => { const l = e.target.value; if (e.target.checked) { if (m.langs.length >= p.langs) { e.target.checked = false; toast(`${p.name} allows ${p.langs} languages`); return; } m.langs.push(l); m.texts[l] = m.texts[l] || ''; } else { if (m.langs.length === 1) { e.target.checked = true; return; } m.langs = m.langs.filter(x => x !== l); if (m.primary === l) m.primary = m.langs[0]; } vEdit(m.id); changed(); };
-  const tabs = () => { $('#ltabs').innerHTML = m.langs.map(l => `<button class="tab${l === lang ? ' is-on' : ''}" data-l="${l}" type="button">${LANGS[l].short}${l === m.primary ? ' · main' : ''}</button>`).join(''); $('#f-text').value = m.texts[lang] || ''; };
-  $('#ltabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { lang = b.dataset.l; tabs(); } };
-  $('#f-text').addEventListener('input', e => { m.texts[lang] = e.target.value; changed(); });
-  $('#pub').onchange = e => { m.published = e.target.checked; changed(true); toast(m.published ? 'Menu is live at its QR link' : 'Menu unpublished'); };
-  $('#copy').onclick = () => navigator.clipboard.writeText(menuUrl(m)).then(() => toast('Link copied'));
-  $('#dl-svg').onclick = () => dl(slug(m.name) + '-qr.svg', qrSvg(menuUrl(m)), 'image/svg+xml');
+
+  /* блюда: таблица или текст */
+  const draw = () => {
+    $('#ltabs').innerHTML = m.langs.map(l => `<button class="tab${l === lang ? ' is-on' : ''}" data-l="${l}" type="button">${LANGS[l].short}${l === m.primary ? ' · main' : ''}</button>`).join('');
+    $$('[data-mode]').forEach(b => b.classList.toggle('is-on', b.dataset.mode === mode));
+    const box = $('#dishes');
+    if (mode === 'text') {
+      box.innerHTML = `<p class="note">One line per dish: <code>Name | description | price | tags</code>. A section starts with <code>## Title</code>.</p><textarea class="input" id="f-text" spellcheck="false" aria-label="Menu text"></textarea>`;
+      $('#f-text').value = m.texts[lang] || ''; $('#f-text').oninput = e => { m.texts[lang] = e.target.value; changed(); }; return;
+    }
+    const secs = MenuGen.parseMenu(m.texts[lang]); const isMain = lang === m.primary;
+    if (!secs.length) secs.push({ title: '', dishes: [{ nr: '', name: '', desc: '', price: '', flags: [] }] });
+    const save = () => { m.texts[lang] = toText(secs); changed(); stats(); };
+    box.innerHTML = secs.map((s, i) => `<div class="tsec" data-s="${i}">
+      <div class="row"><input class="input tsec__t" data-f="title" value="${esc(s.title)}" placeholder="Section, e.g. Coffee" aria-label="Section title"><button class="ico" data-act="delsec" type="button" aria-label="Delete section">×</button></div>
+      ${s.dishes.map((d, j) => `<div class="trow" data-d="${j}">
+        <input class="input" data-f="name" value="${esc(d.name)}" placeholder="Dish" aria-label="Dish name">
+        <input class="input" data-f="desc" value="${esc(d.desc)}" placeholder="Description" aria-label="Description">
+        ${isMain ? `<input class="input trow__p" data-f="price" value="${esc(d.price)}" placeholder="0,00" inputmode="decimal" aria-label="Price">` : '<span></span>'}
+        <div class="trow__f">${isMain ? FLAGS.map(([f, n]) => `<button class="flag${d.flags.includes(f) ? ' is-on' : ''}" data-flag="${f}" type="button" aria-pressed="${d.flags.includes(f)}">${n}</button>`).join('') : ''}</div>
+        <button class="ico" data-act="deldish" type="button" aria-label="Delete dish">×</button></div>`).join('')}
+      <button class="btn btn--ghost btn--sm" data-act="adddish" type="button">+ Dish</button></div>`).join('') + `<button class="btn btn--ghost btn--sm" data-act="addsec" type="button">+ Section</button>
+      ${isMain ? '' : '<p class="note">Prices and tags come from the main language.</p>'}`;
+    box.oninput = e => { const f = e.target.dataset.f; if (!f) return; const si = +e.target.closest('[data-s]').dataset.s, r = e.target.closest('[data-d]');
+      if (f === 'title') secs[si].title = e.target.value; else secs[si].dishes[+r.dataset.d][f] = e.target.value; save(); };
+    box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const se = b.closest('[data-s]'), si = se ? +se.dataset.s : -1, r = b.closest('[data-d]');
+      if (b.dataset.flag) { const d = secs[si].dishes[+r.dataset.d]; d.flags = d.flags.includes(b.dataset.flag) ? d.flags.filter(x => x !== b.dataset.flag) : [...d.flags, b.dataset.flag]; save(); draw(); return; }
+      const a = b.dataset.act; if (!a) return;
+      if (a === 'adddish') secs[si].dishes.push({ nr: '', name: '', desc: '', price: '', flags: [] });
+      if (a === 'deldish') secs[si].dishes.splice(+r.dataset.d, 1);
+      if (a === 'addsec') secs.push({ title: '', dishes: [{ nr: '', name: '', desc: '', price: '', flags: [] }] });
+      if (a === 'delsec') secs.splice(si, 1);
+      save(); draw(); if (a === 'adddish' || a === 'addsec') { const ins = $$('#dishes [data-f="' + (a === 'addsec' ? 'title' : 'name') + '"]'); const t = a === 'addsec' ? ins[ins.length - 1] : [...se.querySelectorAll('[data-f="name"]')].pop(); t && t.focus(); } };
+  };
+  const stats = () => { const st = MenuGen.parseMenu(m.texts[m.primary]); $('#stats').textContent = `${st.length} sections · ${st.reduce((a, s) => a + s.dishes.length, 0)} dishes`; };
+  $('#ltabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { lang = b.dataset.l; draw(); } };
+  $$('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; localStorage.setItem('qrs-edmode', mode); draw(); });
+  $('#paste').onclick = () => pasteDlg(rows => { m.texts[lang] = ((m.texts[lang] || '').trim() + '\n' + rows).trim(); changed(); draw(); });
+  draw(); stats();
+
+  $('#copy').onclick = () => navigator.clipboard.writeText(liveUrl(m)).then(() => toast('Link copied'));
+  $('#dl-svg').onclick = () => dl(slug(m.name) + '-qr.svg', qrSvg(liveUrl(m)), 'image/svg+xml');
   $('#dl-html').onclick = () => dl(slug(m.name) + '.html', html(m), 'text/html');
+  $('#gh').onclick = () => LS_get('qrs-gh') ? ghPublish(m) : (location.hash = 'integrations');
   $('#del').onclick = () => confirmDlg(`Delete “${m.name}”? The QR code stops working.`, async () => { await QRS.deleteMenu(m.id); MENUS = MENUS.filter(x => x.id !== m.id); sidePlan(); location.hash = 'menus'; toast('Menu deleted'); });
-  tabs(); paint(true);
+  paint(true);
 }
+function LS_get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 const slug = s => (s || 'menu').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'menu';
 function dl(name, data, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 function paint(first) {
   const m = CUR, th = T[m.theme] || T.classic;
   $('#sw').innerHTML = [th.bg, th.accent, th.card, th.ink].map(c => `<i style="background:${c}"></i>`).join('');
-  $('#tname').textContent = th.label; $('#tlay').textContent = `${th.layout || 'list'} layout${th.dark ? ' · dark' : ''}`;
-  const st = MenuGen.parseMenu(m.texts[m.primary]); $('#stats').textContent = `${st.length} sections · ${st.reduce((a, s) => a + s.dishes.length, 0)} dishes`;
-  const ph = $('#phone'), y = first ? 0 : (ph.querySelector('iframe') && ph.querySelector('iframe').contentWindow ? ph.querySelector('iframe').contentWindow.scrollY : 0);
+  $('#tname').textContent = th.label;
+  const ph = $('#phone'), old = ph.querySelector('iframe'); let y = 0; try { y = first || !old ? 0 : old.contentWindow.scrollY; } catch (e) {}
   const f = previewFrame(m); f.loading = 'eager'; f.onload = () => { try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
   ph.replaceChildren(f);
-  $('#qr').innerHTML = qrSvg(menuUrl(m));
+  $('#qr').innerHTML = qrSvg(liveUrl(m));
+  $('#qrnote').innerHTML = m.ghUrl ? `Live at <a href="${esc(m.ghUrl)}" target="_blank" rel="noopener">${esc(m.ghUrl.replace('https://', ''))}</a>` : QRS.LIVE ? 'The QR opens this menu once it is published.' : '<b>Publish first.</b> Until the menu is online the QR only opens on this computer.';
 }
 function changed(now) {
   CUR.plan = U.plan; $('#save').textContent = 'Saving…'; clearTimeout(saveT); clearTimeout(paint.t); paint.t = setTimeout(paint, 250);
   saveT = setTimeout(async () => { try { await QRS.saveMenu(CUR); $('#save').textContent = 'Saved'; } catch (e) { $('#save').textContent = 'Not saved'; toast(e.message === 'quota' ? 'Browser storage is full: export the menu' : 'Save failed: ' + e.message); } }, now ? 0 : 700);
 }
+function pasteDlg(done) {
+  const d = $('#dlg'); d.innerHTML = `<h2 style="margin:0 0 8px;font-weight:500">Paste from a spreadsheet</h2><p class="note" style="margin-bottom:12px">Copy columns from Excel or Google Sheets: <b>dish, description, price</b>. A row with only one cell becomes a section title.</p>
+    <textarea class="input" id="pz" style="min-height:180px" placeholder="Coffee&#10;Espresso	double shot	2,60&#10;Cappuccino		3,40"></textarea><div class="row" style="margin-top:14px"><span class="note" id="pzn"></span><span class="sp"></span><button class="btn btn--ghost" value="no" type="button">Cancel</button><button class="btn" value="yes" type="button">Add dishes</button></div>`;
+  const conv = t => t.split(/\r?\n/).map(l => l.split('\t').map(c => c.trim())).filter(c => c.some(Boolean)).map(c => { const f = c.filter(Boolean); if (f.length === 1 && !/\d/.test(f[0])) return '## ' + f[0]; const price = c.find((x, i) => i > 0 && /^\d+([.,]\d{1,2})?\s*[€₴$£]?$/.test(x)) || ''; const rest = c.filter(x => x && x !== price); return `${rest[0] || ''} | ${rest.slice(1).join(', ')} | ${price}`; }).join('\n');
+  d.querySelector('#pz').oninput = e => { const r = conv(e.target.value); $('#pzn').textContent = r ? r.split('\n').filter(l => !l.startsWith('##')).length + ' dishes found' : ''; };
+  d.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target === d) d.close(); return; } if (b.value === 'yes') { const r = conv(d.querySelector('#pz').value); if (r) done(r); } d.close(); };
+  d.showModal();
+}
 function confirmDlg(text, ok) {
   const d = $('#dlg'); d.innerHTML = `<p style="margin:0 0 18px;font-size:17px">${esc(text)}</p><div class="row"><span class="sp"></span><button class="btn btn--ghost" value="no" type="button">Cancel</button><button class="btn btn--danger" type="button" value="yes">Delete</button></div>`;
   d.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target === d) d.close(); return; } d.close(); if (b.value === 'yes') ok(); }; d.showModal();
+}
+
+/* ---------- GitHub: публикация меню на GitHub Pages пользователя ---------- */
+async function gh(path, opt = {}) {
+  const g = LS_get('qrs-gh'); const r = await fetch('https://api.github.com' + path, { ...opt, headers: { Authorization: 'Bearer ' + g.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opt.headers || {}) } });
+  if (r.status === 204) return {}; const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.message || r.status); e.status = r.status; throw e; } return j;
+}
+const b64 = s => btoa(unescape(encodeURIComponent(s)));
+async function ghPublish(m) {
+  const g = LS_get('qrs-gh'), repo = g.repo || 'menus', dir = slug(m.name) + '-' + m.id.slice(0, 6), btn = $('#gh');
+  btn.disabled = true; btn.textContent = 'Publishing…';
+  try {
+    try { await gh(`/repos/${g.login}/${repo}`); } catch (e) { if (e.status !== 404) throw e; await gh('/user/repos', { method: 'POST', body: JSON.stringify({ name: repo, description: 'Menus made with Menuloom', auto_init: true }) }); await new Promise(r => setTimeout(r, 1500)); }
+    const path = `${dir}/index.html`; let sha; try { sha = (await gh(`/repos/${g.login}/${repo}/contents/${path}`)).sha; } catch (e) {}
+    await gh(`/repos/${g.login}/${repo}/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: 'Update menu: ' + m.name, content: b64(html(m)), ...(sha ? { sha } : {}) }) });
+    try { await gh(`/repos/${g.login}/${repo}/pages`, { method: 'POST', body: JSON.stringify({ source: { branch: 'main', path: '/' } }) }); } catch (e) { if (e.status !== 409) console.warn(e); }
+    m.ghUrl = `https://${g.login.toLowerCase()}.github.io/${repo}/${dir}/`; m.published = true; changed(true);
+    toast('Published. GitHub needs about a minute before the link opens.');
+  } catch (e) { toast('GitHub: ' + e.message); }
+  btn.disabled = false; btn.textContent = 'Publish to GitHub';
+}
+
+/* ---------- интеграции ---------- */
+function vIntegrations() {
+  const g = LS_get('qrs-gh');
+  $('#view').innerHTML = `<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))">
+    <div class="card"><div class="row"><span class="logo-ico"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></span><h3>GitHub</h3><span class="sp"></span>${g ? `<span class="pill pill--on">Connected</span>` : ''}</div>
+      <p class="note">Publish each menu to your own GitHub Pages site for free. The QR code points there, so it works on every phone.</p>
+      ${g ? `<div class="row"><img src="${esc(g.avatar)}" alt="" width="36" height="36" style="border-radius:50%"><div><b>${esc(g.login)}</b><div class="note">Repository: ${esc(g.repo)}</div></div><span class="sp"></span><button class="btn btn--danger btn--sm" id="ghoff" type="button">Disconnect</button></div>`
+      : `<ol class="note" style="margin:0;padding-left:18px;display:grid;gap:4px"><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → new fine-grained token</a>.</li><li>Repository access: All repositories. Permissions: Administration, Contents and Pages: read and write.</li><li>Paste the token here. It stays in this browser.</li></ol>
+        <div class="field"><label for="ghtok">Token</label><input class="input" id="ghtok" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+        <div class="field"><label for="ghrepo">Repository name</label><input class="input" id="ghrepo" value="menus"></div><button class="btn" id="ghon" type="button">Connect GitHub</button>`}</div>
+    <div class="card"><div class="row"><span class="logo-ico"><svg viewBox="0 0 48 48" width="26" height="26">${ICON.g.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg></span><h3>Google sign-in</h3><span class="sp"></span><span class="pill ${QRS.LIVE ? 'pill--on' : ''}">${QRS.LIVE ? 'On' : 'Waiting for server keys'}</span></div>
+      <p class="note">Your menus sync to your Google account and open on any device.</p></div>
+    <div class="card"><div class="row"><span class="logo-ico"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.6 7.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.5.3.1.1.1.8-.2 1.5s-1.6 1.4-2.2 1.5c-.6 0-1.1.3-3.8-.8-3.2-1.3-5.2-4.5-5.3-4.7-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6z"/></svg></span><h3>WhatsApp orders</h3><span class="sp"></span><span class="pill ${plan().whatsapp ? 'pill--on' : 'pill--pro'}">${plan().whatsapp ? 'Included' : 'Pro'}</span></div>
+      <p class="note">Guests fill a cart and send it to your number as one message with the total. Add the number in each menu.</p></div>
+    <div class="card"><div class="row"><h3>Payments</h3><span class="sp"></span><span class="pill">Coming soon</span></div><p class="note">Card payments for Pro and Business plans are being connected.</p></div></div>`;
+  if (g) $('#ghoff').onclick = () => { localStorage.removeItem('qrs-gh'); vIntegrations(); toast('GitHub disconnected'); };
+  else $('#ghon').onclick = async () => {
+    const token = $('#ghtok').value.trim(), repo = ($('#ghrepo').value.trim() || 'menus').replace(/[^\w.-]/g, '-'); if (!token) return toast('Paste the token first');
+    localStorage.setItem('qrs-gh', JSON.stringify({ token, repo }));
+    try { const me = await gh('/user'); localStorage.setItem('qrs-gh', JSON.stringify({ token, repo, login: me.login, avatar: me.avatar_url })); toast('GitHub connected as ' + me.login); vIntegrations(); }
+    catch (e) { localStorage.removeItem('qrs-gh'); toast('Token rejected: ' + e.message); }
+  };
 }
 
 /* ---------- шаблоны ---------- */
@@ -321,13 +445,13 @@ function vTemplates() {
 /* ---------- тариф ---------- */
 function vPlan() {
   const p = plan(), langsMax = Math.max(0, ...MENUS.map(m => m.langs.length));
-  const feats = { free: ['1 menu', '2 languages', '4 classic templates', 'QR code download', 'Small Menuloom mark'], pro: ['5 menus', 'All 7 languages', 'All 85 templates and layouts', 'WhatsApp orders from the cart', 'No Menuloom mark'], business: ['25 menus for branches', 'Everything in Pro', 'Priority help with setup', 'Own domain (on request)'] };
+  const feats = { free: ['1 menu with 3 languages', '8 templates, all 15 layouts and 9 font pairs', 'WhatsApp orders from the cart', 'Table editor, paste from Excel', 'Publish to your GitHub, QR download', 'Small Menuloom mark'], pro: ['3 menus: main, breakfast, bar', 'All 7 languages', 'All 90 templates and 74 palettes', 'Sold-out switch from your phone', 'No Menuloom mark', '€79 a year: 3 months free'], business: ['15 menus for branches', 'Everything in Pro', 'Your own domain', 'We build your full website: 149 € once', 'Priority help'] };
   $('#view').innerHTML = `<div class="usage">
     <div class="card"><span class="mono">Menus</span><b>${MENUS.length} / ${p.menus}</b><div class="meter${MENUS.length >= p.menus ? ' is-full' : ''}"><i style="width:${Math.min(100, MENUS.length / p.menus * 100)}%"></i></div></div>
     <div class="card"><span class="mono">Languages per menu</span><b>${langsMax} / ${p.langs}</b><div class="meter"><i style="width:${Math.min(100, langsMax / p.langs * 100)}%"></i></div></div>
     <div class="card"><span class="mono">Live menus</span><b>${MENUS.filter(m => m.published).length}</b><span class="note">Scans appear here once the menu is live on the server.</span></div></div>
     <div class="plans">${Object.values(P).map(x => `<div class="plan${x.id === p.id ? ' is-cur' : ''}"><div class="row"><h3 style="margin:0;font-weight:500">${x.name}</h3><span class="sp"></span>${x.id === p.id ? '<span class="pill pill--on">Current</span>' : ''}</div>
-      <div><b class="price">€${x.price}</b> <span class="note">/ month</span></div><ul>${feats[x.id].map(f => `<li>${f}</li>`).join('')}</ul>
+      <div><b class="price">€${x.price}</b> <span class="note">/ month${x.year ? ' · €' + x.year + ' a year' : ''}</span></div><ul>${feats[x.id].map(f => `<li>${f}</li>`).join('')}</ul>
       ${x.id === p.id ? '' : `<button class="btn${x.price > p.price ? '' : ' btn--ghost'}" data-plan="${x.id}" type="button">${x.price > p.price ? 'Upgrade to ' + x.name : 'Switch to ' + x.name}</button>`}</div>`).join('')}</div>
     <p class="note" style="margin-top:18px">${QRS.LIVE ? 'Card payments are being connected. Write to us to switch plans meanwhile.' : 'Demo workspace: switching plans here is instant and free, so you can try every limit.'}</p>`;
   $$('[data-plan]').forEach(b => b.onclick = async () => {
@@ -339,18 +463,42 @@ function vPlan() {
 
 /* ---------- аккаунт ---------- */
 function vAccount() {
-  $('#view').innerHTML = `<div style="display:grid;gap:18px;max-width:720px">
-    <div class="box"><div class="row"><span class="ava" style="width:64px;height:64px;font-size:22px">${U.avatar ? `<img src="${esc(U.avatar)}" alt="">` : initials(U.name)}</span>
-      <div><h2 style="font-size:22px;font-weight:400">${esc(U.name)}</h2><div class="note">${esc(U.email)}</div></div></div>
-      <div class="g2"><div><span class="mono">Sign-in</span><div>${U.provider === 'google' ? 'Google' : 'Demo (this browser)'}</div></div><div><span class="mono">Member since</span><div>${new Date(U.since).toLocaleDateString()}</div></div>
-      <div><span class="mono">Plan</span><div>${plan().name} · <a href="#plan">change</a></div></div><div><span class="mono">Storage</span><div>${QRS.LIVE ? 'Cloud, synced' : 'This browser only'}</div></div></div></div>
-    <div class="box"><h2>Your data</h2><p class="note">Download every menu as one file, or move it to another browser.</p>
-      <div class="row"><button class="btn btn--ghost btn--sm" id="exp" type="button">Export all menus</button><label class="btn btn--ghost btn--sm">Import file<input type="file" id="imp" accept="application/json" hidden></label></div></div>
-    <div class="box"><h2>Danger zone</h2><p class="note">Deletes all menus. Printed QR codes stop working.</p><div><button class="btn btn--danger btn--sm" id="wipe" type="button">Delete all menus</button></div></div></div>`;
+  const p = plan(), g = LS_get('qrs-gh'), live = MENUS.filter(m => m.published).length;
+  const dishes = MENUS.reduce((a, m) => a + MenuGen.parseMenu(m.texts[m.primary]).reduce((x, s) => x + s.dishes.length, 0), 0);
+  const langs = new Set(MENUS.flatMap(m => m.langs)).size, days = Math.max(1, Math.round((Date.now() - new Date(U.since)) / 864e5));
+  const pref = LS_get('qrs-pref') || {};
+  $('#view').innerHTML = `<div class="acc">
+    <section class="acc__hero"><div class="acc__cover" aria-hidden="true">${['espresso', 'sumi', 'smash', 'maison', 'chalk', 'crumb'].map(k => `<i style="background:linear-gradient(135deg,${T[k].bg} 55%,${T[k].accent} 55%)"></i>`).join('')}</div>
+      <div class="acc__id"><span class="ava ava--xl">${U.avatar ? `<img src="${esc(U.avatar)}" alt="">` : initials(U.name)}</span>
+        <div><h2>${esc(U.name)}</h2><div class="note">${esc(U.email)} · member for ${days} day${days > 1 ? 's' : ''}</div></div><span class="sp"></span><span class="pill pill--pro">${p.name}</span></div></section>
+    <div class="acc__stats">${[['Menus', MENUS.length + ' / ' + p.menus], ['Live', live], ['Dishes', dishes], ['Languages', langs]].map(([k, v]) => `<div class="card"><span class="mono">${k}</span><b>${v}</b></div>`).join('')}</div>
+    <div class="acc__grid">
+      <div class="box"><h2>Profile</h2>
+        <div class="field"><label for="a-name">Display name</label><input class="input" id="a-name" value="${esc(U.name)}"></div>
+        <div class="field"><label for="a-biz">Business name</label><input class="input" id="a-biz" value="${esc(pref.biz || '')}" placeholder="Used for new menus"></div>
+        <button class="btn btn--sm" id="a-save" type="button" style="justify-self:start">Save profile</button></div>
+      <div class="box"><h2>Preferences</h2>
+        <div class="field"><label>Dashboard theme</label><div class="tabs" id="a-ui">${[['light', 'Light'], ['dark', 'Dark'], ['auto', 'System']].map(([k, n]) => `<button class="tab${(localStorage.getItem('qrs-ui') || 'auto') === k ? ' is-on' : ''}" data-ui="${k}" type="button">${n}</button>`).join('')}</div></div>
+        <div class="field"><label for="a-cur">Default currency</label><select class="input" id="a-cur">${['€', '₴', '$', '£', 'zł', '₺'].map(c => `<option${c === (pref.cur || '€') ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
+        <div class="field"><label for="a-lang">Default menu languages</label><select class="input" id="a-lang">${[['en,uk', 'English + Ukrainian'], ['en,de', 'English + German'], ['uk,ru', 'Ukrainian + Russian'], ['de,en,uk', 'German + English + Ukrainian'], ['pl,en', 'Polish + English']].map(([k, n]) => `<option value="${k}"${k === (pref.langs || 'en,uk') ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>
+      <div class="box"><h2>Connected accounts</h2>
+        <div class="conn"><span>Google</span><span class="sp"></span><span class="pill ${U.provider === 'google' ? 'pill--on' : ''}">${U.provider === 'google' ? 'Signed in' : 'Demo account'}</span></div>
+        <div class="conn"><span>GitHub</span><span class="sp"></span>${g ? `<span class="pill pill--on">${esc(g.login)}</span>` : '<a class="btn btn--ghost btn--sm" href="#integrations">Connect</a>'}</div>
+        <div class="conn"><span>WhatsApp orders</span><span class="sp"></span><span class="pill ${p.whatsapp ? 'pill--on' : 'pill--pro'}">${p.whatsapp ? 'Included' : 'Pro'}</span></div></div>
+      <div class="box"><h2>Your data</h2><p class="note">Download every menu as one file, or move it to another browser.</p>
+        <div class="row"><button class="btn btn--ghost btn--sm" id="exp" type="button">Export all menus</button><label class="btn btn--ghost btn--sm">Import file<input type="file" id="imp" accept="application/json" hidden></label></div>
+        <h2 style="margin-top:8px">Danger zone</h2><p class="note">Deletes all menus. Printed QR codes stop working.</p><div><button class="btn btn--danger btn--sm" id="wipe" type="button">Delete all menus</button></div></div>
+    </div></div>`;
+  $('#a-save').onclick = () => { const n = $('#a-name').value.trim(); if (n) { U.name = n; if (!QRS.LIVE) localStorage.setItem('qrs-user', JSON.stringify(U)); } localStorage.setItem('qrs-pref', JSON.stringify({ ...pref, biz: $('#a-biz').value.trim() })); renderShell(); route(); toast('Profile saved'); };
+  $('#a-ui').onclick = e => { const b = e.target.closest('[data-ui]'); if (!b) return; localStorage.setItem('qrs-ui', b.dataset.ui); applyUi(); vAccount(); };
+  $('#a-cur').onchange = e => { localStorage.setItem('qrs-pref', JSON.stringify({ ...(LS_get('qrs-pref') || {}), cur: e.target.value })); toast('Saved'); };
+  $('#a-lang').onchange = e => { localStorage.setItem('qrs-pref', JSON.stringify({ ...(LS_get('qrs-pref') || {}), langs: e.target.value })); toast('Saved'); };
   $('#exp').onclick = () => dl('menuloom-menus.json', JSON.stringify(MENUS, null, 1), 'application/json');
   $('#imp').onchange = async e => { try { const arr = JSON.parse(await e.target.files[0].text()); const room = plan().menus - MENUS.length; let n = 0; for (const m of arr.slice(0, Math.max(0, room))) { m.id = MENUS.some(x => x.id === m.id) ? QRS.uid() : m.id; await QRS.saveMenu(m); MENUS.push(m); n++; } sidePlan(); toast(`Imported ${n} of ${arr.length}${n < arr.length ? ' (plan limit)' : ''}`); } catch (err) { toast('Not a Menuloom file'); } };
-  $('#wipe').onclick = () => confirmDlg('Delete all menus? This cannot be undone.', async () => { for (const m of MENUS) await QRS.deleteMenu(m.id); MENUS = []; sidePlan(); toast('All menus deleted'); });
+  $('#wipe').onclick = () => confirmDlg('Delete all menus? This cannot be undone.', async () => { for (const m of MENUS) await QRS.deleteMenu(m.id); MENUS = []; sidePlan(); toast('All menus deleted'); vAccount(); });
 }
+function applyUi() { const v = localStorage.getItem('qrs-ui') || 'auto'; const dark = v === 'dark' || (v === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.ui = dark ? 'dark' : 'light'; const b = $('#uitog'); if (b) b.setAttribute('aria-pressed', dark); }
+applyUi();
 
 async function boot() {
   U = await QRS.currentUser();

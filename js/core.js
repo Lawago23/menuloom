@@ -1,8 +1,8 @@
 /* Ядро кабинета: тарифы, лимиты, вход (Google через Supabase или демо), хранилище меню. */
 const PLANS = {
-  free:     { id: 'free', name: 'Free', price: 0, menus: 1, langs: 2, proTemplates: false, whatsapp: false, badge: true, photos: 3 },
-  pro:      { id: 'pro', name: 'Pro', price: 9, menus: 5, langs: 7, proTemplates: true, whatsapp: true, badge: false, photos: 20 },
-  business: { id: 'business', name: 'Business', price: 29, menus: 25, langs: 7, proTemplates: true, whatsapp: true, badge: false, photos: 60 }
+  free:     { id: 'free', name: 'Free', price: 0, year: 0, menus: 1, langs: 3, proTemplates: false, mix: false, whatsapp: true, badge: true },
+  pro:      { id: 'pro', name: 'Pro', price: 9, year: 79, menus: 3, langs: 7, proTemplates: true, mix: true, whatsapp: true, badge: false },
+  business: { id: 'business', name: 'Business', price: 29, year: 249, menus: 15, langs: 7, proTemplates: true, mix: true, whatsapp: true, badge: false }
 };
 const cfg = window.QRS_CONFIG || {};
 const LIVE = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
