@@ -1,8 +1,9 @@
 /* Ядро кабинета: тарифы, лимиты, вход (Google через Supabase или демо), хранилище меню. */
 const PLANS = {
-  free:     { id: 'free', name: 'Free', price: 0, year: 0, menus: 1, langs: 3, proTemplates: false, mix: false, whatsapp: true, badge: true },
-  pro:      { id: 'pro', name: 'Pro', price: 9, year: 79, menus: 3, langs: 7, proTemplates: true, mix: true, whatsapp: true, badge: false },
-  business: { id: 'business', name: 'Business', price: 29, year: 249, menus: 15, langs: 7, proTemplates: true, mix: true, whatsapp: true, badge: false }
+  /* Free: собрать и посмотреть; Pro: опубликовать (выгоднее всего); Business: всё и эффекты */
+  free:     { id: 'free', name: 'Free', price: 0, year: 0, menus: 3, langs: 3, layouts: 6, fonts: 6, publish: false, custom: false, photo: false, effects: false, insights: false, proTemplates: false, mix: true, whatsapp: true, badge: true },
+  pro:      { id: 'pro', name: 'Pro', price: 9, year: 79, menus: 10, langs: 7, layouts: 99, fonts: 99, publish: true, custom: true, photo: true, effects: false, insights: false, proTemplates: true, mix: true, whatsapp: true, badge: false },
+  business: { id: 'business', name: 'Business', price: 29, year: 249, menus: 100, langs: 7, layouts: 99, fonts: 99, publish: true, custom: true, photo: true, effects: true, insights: true, proTemplates: true, mix: true, whatsapp: true, badge: false }
 };
 const cfg = window.QRS_CONFIG || {};
 const LIVE = !!(cfg.supabaseUrl && cfg.supabaseAnonKey) && localStorage.getItem('qrs-mode') !== 'demo';
@@ -22,7 +23,7 @@ async function currentUser() {
     const c = await client(); const { data } = await c.auth.getSession(); const u = data.session && data.session.user;
     if (!u) return null;
     const { data: prof } = await c.from('profiles').select('plan, created_at').eq('id', u.id).maybeSingle();
-    return { id: u.id, email: u.email, name: u.user_metadata.full_name || u.email, avatar: u.user_metadata.avatar_url || '', plan: (prof && prof.plan) || 'free', since: (prof && prof.created_at) || u.created_at, provider: 'google' };
+    return { id: u.id, email: u.email, name: u.user_metadata.full_name || u.email, avatar: u.user_metadata.avatar_url || u.user_metadata.picture || '', plan: (prof && prof.plan) || 'free', since: (prof && prof.created_at) || u.created_at, provider: (u.app_metadata && u.app_metadata.provider) || 'email' };
   }
   return LS.get('qrs-user', null);
 }
@@ -78,6 +79,10 @@ async function publicMenu(key) {
   if (LIVE) { const r = await rpc('public_menu', { key }); return r && { ...r.data, id: r.id, plan: r.plan }; }
   const m = LS.get('qrs-menus', []).find(x => x.id === id); return m || null;
 }
+async function updateProfile(fields) {
+  if (LIVE) { const c = await client(); const data = {}; if (fields.name != null) data.full_name = fields.name; if (fields.avatar != null) data.avatar_url = fields.avatar; const { error } = await c.auth.updateUser({ data }); if (error) throw error; return; }
+  const u = LS.get('qrs-user', null); if (u) { if (fields.name != null) u.name = fields.name; if (fields.avatar != null) u.avatar = fields.avatar; LS.set('qrs-user', u); }
+}
 function track(mid, k, t, amt) { if (LIVE) rpc('track', { mid, k, t: t || null, amt: amt == null ? null : amt }).catch(() => {}); }
 async function sendFeedback(mid, s, b, t) { if (LIVE) return rpc('send_feedback', { mid, s, b, t: t || null }); }
 async function menuStats(mid) { if (!LIVE) return []; const c = await client(); const { data, error } = await c.rpc('menu_stats', { mid }); if (error) throw error; return data || []; }
@@ -88,4 +93,4 @@ function newMenu() {
     texts: { en: '## Coffee\nEspresso | double shot | 2,60 | top\nCappuccino | | 3,40\n## Cakes\nCheesecake | | 4,90 | veg', uk: '## Кава\nЕспресо | подвійний | 2,60\nКапучино | | 3,40\n## Десерти\nЧізкейк | | 4,90' },
     hours: '', address: '', phone: '', whatsapp: '', published: false, scans: 0 };
 }
-window.QRS = { PLANS, LIVE, currentUser, signInGoogle, emailAuth, onRecovery, setPassword, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid, track, sendFeedback, menuStats, listFeedback, deleteFeedback };
+window.QRS = { PLANS, LIVE, currentUser, signInGoogle, emailAuth, onRecovery, setPassword, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid, updateProfile, track, sendFeedback, menuStats, listFeedback, deleteFeedback };
