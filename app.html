@@ -201,6 +201,7 @@ function renderAuth(mode = 'signin') {
       ${mode === 'signin' ? '<button class="linkbtn" id="magic" type="button">Email me a sign-in link instead</button>' : ''}
       <div class="or">or</div><button class="btn btn--ghost" id="demo" type="button">Try the demo without an account</button>
     </form></main></div>`;
+  if (QRS.LIVE && $('#google')) fetch(QRS_CONFIG.supabaseUrl + '/auth/v1/settings', { headers: { apikey: QRS_CONFIG.supabaseAnonKey } }).then(r => r.json()).then(j => { if (!(j.external && j.external.google)) { $('#google').remove(); const o = $('.or'); if (o) o.textContent = 'sign in with email'; } }).catch(() => {});
   const ph = $('#phones'); ['dock', 'espresso'].forEach(k => ph.appendChild(previewFrame(QRDemos.demoProject(k))));
   $$('[data-m]').forEach(a => a.onclick = e => { e.preventDefault(); renderAuth(a.dataset.m); });
   const msg = (m, bad) => { const el = $('#amsg'); el.textContent = m; el.classList.toggle('note--warn', !!bad); };
