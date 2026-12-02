@@ -505,7 +505,7 @@ function onLang(){var r=document.querySelector('input[name=lg]:checked');if(!r)r
  try{localStorage.setItem('menu-lang',r.value)}catch(e){}}
 radios.forEach(function(r){r.addEventListener('change',onLang)});
 var saved=null;try{saved=localStorage.getItem('menu-lang')}catch(e){}
-var nav=(navigator.language||'').slice(0,2).toLowerCase();if(nav==='uk'||nav==='ru'){}
+var nav=(navigator.language||'').slice(0,2).toLowerCase();
 if(saved&&UI[saved])setLang(saved);else if(UI[nav])setLang(nav);
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ß/g,'ss').replace(/đ/g,'d').replace(/ё/g,'е')}
 var dishes=[].slice.call(document.querySelectorAll('.dish')),secs=[].slice.call(document.querySelectorAll('.sec'));

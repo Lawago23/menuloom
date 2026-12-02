@@ -373,5 +373,18 @@ window.QRS_RU = {
 "Wine list": "Винная карта",
 "Street stickers": "Стрит-стикеры",
 "Accordion": "Аккордеон",
-"Zen": "Дзен"
+"Zen": "Дзен",
+"Continue with GitHub": "Войти через GitHub",
+"GitHub sign-in failed": "Не удалось войти через GitHub",
+"Pro palettes are on Pro": "Палитры Pro — на тарифе Pro",
+"Free has the starter palettes. Pro opens all 74 curated palettes.": "На Free доступны базовые палитры. Pro открывает все 74 подобранные палитры.",
+"Short link: use a–z, 0–9 and dashes": "Короткая ссылка: используйте a–z, 0–9 и дефис",
+"Duplicate dish": "Дублировать блюдо",
+"Pick a ready starter menu or begin with a basic template.": "Выберите готовый пресет меню или начните с базового шаблона.",
+"Coffee shop": "Кофейня",
+"Shawarma & fast food": "Шаурма и фастфуд",
+"Sushi": "Суши",
+"Pizzeria": "Пиццерия",
+"Bar": "Бар",
+"Basic menu": "Базовое меню"
 };

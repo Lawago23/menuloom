@@ -32,6 +32,11 @@ async function signInGoogle() {
   const c = await client();
   await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + 'app.html' } });
 }
+async function signInGithub() {
+  if (!LIVE) throw new Error('github-off');
+  const c = await client();
+  await c.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + 'app.html' } });
+}
 async function emailAuth(mode, email, password) {
   const c = await client(); const redirect = location.origin + location.pathname;
   if (mode === 'magic') { const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } }); if (error) throw error; return 'sent'; }
@@ -77,7 +82,7 @@ async function rpc(fn, body) {
 /* гостевая страница: без supabase-js, один запрос */
 async function publicMenu(key) {
   if (LIVE) { const r = await rpc('public_menu', { key }); return r && { ...r.data, id: r.id, plan: r.plan }; }
-  const m = LS.get('qrs-menus', []).find(x => x.id === id); return m || null;
+  const m = LS.get('qrs-menus', []).find(x => x.id === key || (x.slug && x.slug === key)); return m || null;
 }
 async function updateProfile(fields) {
   if (LIVE) { const c = await client(); const data = {}; if (fields.name != null) data.full_name = fields.name; if (fields.avatar != null) data.avatar_url = fields.avatar; const { error } = await c.auth.updateUser({ data }); if (error) throw error; return; }
@@ -88,9 +93,21 @@ async function sendFeedback(mid, s, b, t) { if (LIVE) return rpc('send_feedback'
 async function menuStats(mid) { if (!LIVE) return []; const c = await client(); const { data, error } = await c.rpc('menu_stats', { mid }); if (error) throw error; return data || []; }
 async function listFeedback() { if (!LIVE) return []; const c = await client(); const { data, error } = await c.from('menu_feedback').select('*').order('created_at', { ascending: false }).limit(100); if (error) throw error; return data; }
 async function deleteFeedback(id) { const c = await client(); await c.from('menu_feedback').delete().eq('id', id); }
+const PRESETS = {
+  coffee: { title: 'Кофейня', theme: 'bento', currency: '₴',
+    text: '## Кофе\nЭспрессо | двойной шот | 65 | top\nАмерикано | 180 мл | 70\nКапучино | нежная молочная пенка | 95 | top\nФлэт уайт | двойной эспрессо и молоко | 105\n## Холодные напитки\nАйс-латте | со льдом и сиропом на выбор | 115 | new\nЭспрессо-тоник | с лаймом | 120\nМатча-тоник | японская матча и тоник | 130 | vegan\n## Выпечка и десерты\nКруассан классический | на сливочном масле | 85 | veg\nСиннабон | с крем-чизом и корицей | 110 | veg\nЧизкейк Сан-Себастьян | с ягодным соусом | 145 | veg' },
+  shawarma: { title: 'Шаурма и фастфуд', theme: 'swipe', currency: '₴',
+    text: '## Шаурма\nШаурма с курицей | филе на гриле, свежие овощи, чесночный соус | 165 | top\nШаурма с телятиной | мраморная телятина, маринованный лук, соус барбекю | 195\nШаурма сырная | курица, моцарелла, чеддер, сливочный соус | 185 | new\nШаурма фалафель | нутовый фалафель, хумус, томаты, тахини | 155 | vegan\n## Бургеры и хот-доги\nЧизбургер | говяжья котлета, чеддер, солёный огурец, соус | 190 | top\nОстрый бургер | двойная котлета, халапеньо, острый соус | 225 | hot\nХот-дог классический | баварская сосиска, горчица, кетчуп, хрустящий лук | 115\n## Закуски и напитки\nКартофель фри | хрустящий, с соусом на выбор | 85 | vegan\nНаггетсы 6 шт. | куриное филе в хрустящей панировке | 120\nАйран 0,3 л | освежающий кисломолочный напиток | 55 | veg' },
+  sushi: { title: 'Суши-бар', theme: 'dock', currency: '₴',
+    text: '## Роллы\nФиладельфия классик | лосось, крем-сыр, огурец, авокадо | 320 | top\nКалифорния с крабом | снежный краб, авокадо, икра тобико | 275\nДракон с угрём | угорь унаги, крем-сыр, огурец, кунжут | 345 | top\nСпайси тунец | тунец, острый соус кимчи, зелёный лук | 295 | hot\n## Суши и гунканы\nНигири с лососем | 2 шт., свежий лосось на рисе | 140\nГункан с чукой | 2 шт., водоросли чука, ореховый соус | 115 | vegan\nСет на двоих | Филадельфия, Калифорния, маки с огурцом (24 шт.) | 690 | new\n## Закуски и супы\nМисо-суп | бульон даси, тофу, водоросли вакамэ | 110 | veg\nСалат чука | маринованные водоросли с ореховым соусом | 135 | vegan\nЭдамаме | молодые соевые бобы с морской солью | 125 | vegan' },
+  pizza: { title: 'Пиццерия', theme: 'classic', currency: '₴',
+    text: '## Классическая пицца\nМаргарита | томатный соус, моцарелла, свежий базилик | 220 | veg\nПепперони | томатный соус, моцарелла, пикантная пепперони | 275 | top hot\nЧетыре сыра | моцарелла, горгонзола, пармезан, эмменталь | 295 | veg\nПрошутто и руккола | пармская ветчина, руккола, пармезан | 315\n## Фирменная пицца\nДьявола | острая салями, перец чили, маслины, моцарелла | 290 | hot\nТрюфельная с грибами | сливочный соус, шампиньоны, трюфельное масло | 325 | veg new\nКарбонара | бекон, сливочный соус, желток, чёрный перец | 285 | top\n## Закуски и напитки\nФокачча с розмарином | оливковое масло, морская соль | 115 | vegan\nСалат Цезарь с курицей | ромэн, куриное филе, пармезан, соус цезарь | 215\nЛимонад цитрусовый 0,4 л | домашний, с мятой и апельсином | 95 | vegan' },
+  bar: { title: 'Бар', theme: 'night', currency: '₴',
+    text: '## Авторские коктейли\nНегрони | джин, красный вермут, кампари, апельсин | 240 | top\nАпероль Шприц | просекко, апероль, содовая | 220 | top\nВиски Сауэр | бурбон, лимонный фреш, сахарный сироп | 250\nОстрая Маргарита | текила, лайм, трипл-сек, перец чили | 260 | hot new\n## Вино и пиво\nПино Гриджио 150 мл | белое сухое, Италия | 165\nМальбек 150 мл | красное сухое, Аргентина | 185\nКрафтовый IPA 0,4 л | локальная пивоварня, хмелевой аромат | 135\n## Закуски к бару\nСырная тарелка | бри, пармезан, дорблю, мёд и орехи | 290 | veg\nОливки каламата | с травами и цедрой лимона | 130 | vegan\nКуриные крылья BBQ | с соусом блю-чиз и сельдереем | 215' }
+};
 function newMenu() {
   return { id: uid(), name: 'My cafe', tagline: { en: '', uk: '' }, langs: ['en', 'uk'], primary: 'en', theme: 'espresso', currency: '€',
     texts: { en: '## Coffee\nEspresso | double shot | 2,60 | top\nCappuccino | | 3,40\n## Cakes\nCheesecake | | 4,90 | veg', uk: '## Кава\nЕспресо | подвійний | 2,60\nКапучино | | 3,40\n## Десерти\nЧізкейк | | 4,90' },
     hours: '', address: '', phone: '', whatsapp: '', published: false, scans: 0 };
 }
-window.QRS = { PLANS, LIVE, currentUser, signInGoogle, emailAuth, onRecovery, setPassword, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid, updateProfile, track, sendFeedback, menuStats, listFeedback, deleteFeedback };
+window.QRS = { PLANS, PRESETS, LIVE, currentUser, signInGoogle, signInGithub, emailAuth, onRecovery, setPassword, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid, updateProfile, track, sendFeedback, menuStats, listFeedback, deleteFeedback };

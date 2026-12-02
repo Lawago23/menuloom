@@ -135,10 +135,10 @@ html[data-ui=dark]{--bg:#12150d;--surface:#1a1e13;--card:#1f2418;--ink:#e8ecdc;-
 html[data-ui=dark] .pill--on{background:#2f3a1a;color:#d6e3a0}html[data-ui=dark] .gbtn{background:#1f2418;color:var(--ink)}
 html[data-ui=dark] .input{background:#171b11}html[data-ui=dark] .phone,html[data-ui=dark] .auth__phones iframe{border-color:#05070a}
 .tsec{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--bg)}
-.tsec__t{font-weight:500}.trow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 90px 36px;gap:6px 8px;align-items:center;padding-bottom:8px;border-bottom:1px dashed var(--line)}.trow__f{grid-column:1/-1;order:5}
+.tsec__t{font-weight:500}.trow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) 90px 76px;gap:6px 8px;align-items:center;padding-bottom:8px;border-bottom:1px dashed var(--line)}.trow__f{grid-column:1/-1;order:5}.trow__a{display:flex;gap:4px}
 .trow .input{min-height:38px;padding:6px 10px;font-size:14px}.trow__f{display:flex;gap:4px;flex-wrap:wrap}
 .flag{height:28px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:12px;cursor:pointer}.flag.is-on{background:var(--olive);color:var(--on);border-color:var(--olive)}
-.ico{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px;color:var(--muted)}.ico:hover{color:var(--warn);border-color:var(--warn)}
+.ico{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center}.ico:hover{color:var(--warn);border-color:var(--warn)}.ico--dup:hover{color:var(--olive);border-color:var(--olive)}
 .tsec .row{flex-wrap:nowrap}.tsec .row .input{flex:1}
 .logo-ico{width:40px;height:40px;border-radius:10px;background:var(--surface);display:grid;place-items:center}
 .acc{display:grid;gap:18px}.acc__hero{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -195,6 +195,7 @@ const GATE = {
   publish: ['Publishing is on Pro', 'On Free you can build up to 3 menus and preview them. Pro puts your menu online: a link, QR codes for tables, HTML download and no Menuloom mark.', 'pro'],
   photo: ['Menu from a photo is on Pro', 'Pro reads your paper menu or Excel table and fills the dishes for you.', 'pro'],
   custom: ['Your own colours are on Pro', 'Pick any background, text and accent colour, for example black and pink.', 'pro'],
+  proTemplates: ['Pro palettes are on Pro', 'Free has the starter palettes. Pro opens all 74 curated palettes.', 'pro'],
   layouts: ['This layout is on Pro', 'Free has 6 layouts. Pro opens all 13.', 'pro'],
   fonts: ['These fonts are on Pro', 'Free has 6 font pairs. Pro opens all 15.', 'pro'],
   effects: ['Effects are on Business', 'Snow, scroll reveal, parallax, a running line, a video header and glow. Business is for places that want to stand out.', 'business'],
@@ -217,7 +218,7 @@ function renderAuth(mode = 'signin') {
       <h2>Your menu, live on every table in ten minutes.</h2><div class="auth__phones" id="phones"></div><p class="mono" style="color:#bbbfaf;position:relative">114 templates · 7 languages · WhatsApp orders</p></aside>
     <main class="auth__main"><form class="auth__box" id="af" novalidate>
       <h1>${t[0]}</h1>
-      ${mode === 'reset' ? '<p class="note">We send a link to set a new password.</p>' : `<button class="gbtn" id="google" type="button">${ICON.g}Continue with Google</button><p class="note note--warn" id="gnote" hidden></p><div class="or">or with email</div>`}
+      ${mode === 'reset' ? '<p class="note">We send a link to set a new password.</p>' : `<button class="gbtn" id="google" type="button">${ICON.g}Continue with Google</button><button class="gbtn" id="github" type="button" style="margin-top:8px"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Continue with GitHub</button><p class="note note--warn" id="gnote" hidden></p><div class="or">or with email</div>`}
       <div class="field"><label for="ae">Email</label><input class="input" id="ae" type="email" autocomplete="email" required placeholder="you@cafe.com"><span class="err" id="ae-e"></span></div>
       ${mode === 'reset' ? '' : `<div class="field"><label for="ap">Password</label><input class="input" id="ap" type="password" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" minlength="8" required placeholder="At least 8 characters"><span class="err" id="ap-e"></span></div>`}
       <button class="btn" id="go" type="submit">${t[1]}</button>
@@ -226,10 +227,11 @@ function renderAuth(mode = 'signin') {
       ${mode === 'signin' ? '<button class="linkbtn" id="magic" type="button">Email me a sign-in link instead</button>' : ''}
       <div class="or">or</div><button class="btn btn--ghost" id="demo" type="button">Try the demo without an account</button><button class="linkbtn" id="alang" type="button" data-noi18n>${QRSi18n.lang() === 'ru' ? 'English' : 'Русский'}</button>
     </form></main></div>`;
-  if (QRS.LIVE && $('#google')) fetch(QRS_CONFIG.supabaseUrl + '/auth/v1/settings', { headers: { apikey: QRS_CONFIG.supabaseAnonKey } }).then(r => r.json()).then(j => { if (!(j.external && j.external.google)) { $('#google').remove(); const o = $('.or'); if (o) o.textContent = 'sign in with email'; } }).catch(() => {});
+  if (QRS.LIVE && $('#google')) fetch(QRS_CONFIG.supabaseUrl + '/auth/v1/settings', { headers: { apikey: QRS_CONFIG.supabaseAnonKey } }).then(r => r.json()).then(j => { if (!(j.external && j.external.github) && $('#github')) $('#github').remove(); if (!(j.external && j.external.google)) { $('#google').remove(); const o = $('.or'); if (o) o.textContent = 'sign in with email'; } }).catch(() => {});
   const ph = $('#phones'); ['dock', 'espresso'].forEach(k => ph.appendChild(previewFrame(QRDemos.demoProject(k))));
   $$('[data-m]').forEach(a => a.onclick = e => { e.preventDefault(); renderAuth(a.dataset.m); });
   const msg = (m, bad) => { const el = $('#amsg'); el.textContent = m; el.classList.toggle('note--warn', !!bad); };
+  const gh = $('#github'); if (gh) gh.onclick = async () => { if (!QRS.LIVE) return msg('Sign-in needs the online mode.', 1); try { await QRS.signInGithub(); } catch (e) { msg('GitHub sign-in failed', 1); } };
   const g = $('#google'); if (g) g.onclick = async () => { if (!QRS.LIVE) return msg('Sign-in needs the online mode.', 1); try { await QRS.signInGoogle(); } catch (e) { const n = $('#gnote'); n.hidden = false; n.textContent = /provider is not enabled/i.test(e.message) ? 'Google sign-in is being switched on. Use email for now.' : e.message; } };
   const check = () => { let ok = true; const e = $('#ae'), p = $('#ap');
     $('#ae-e').textContent = /^\S+@\S+\.\S+$/.test(e.value.trim()) ? '' : (ok = false, 'Enter a valid email');
@@ -320,11 +322,23 @@ function vMenus() {
     <button class="card card--new" id="new" type="button"${full ? ' aria-disabled="true"' : ''}><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <b>${full ? 'Menu limit reached' : 'New menu'}</b><span class="note">${full ? `${p.name} holds ${p.menus} menu${p.menus > 1 ? 's' : ''}. Upgrade for more.` : 'Start from a template, edit the text, print the QR.'}</span></button></div>`;
   $$('.thumb[data-id]').forEach(t => { const m = MENUS.find(x => x.id === t.dataset.id); t.appendChild(previewFrame(m)); });
-  $('#new').onclick = () => full ? (location.hash = 'plan') : createMenu();
+  $('#new').onclick = () => full ? (location.hash = 'plan') : presetDlg();
 }
-async function createMenu(theme) {
+function presetDlg() {
+  const d = $('#dlg'); d.style.maxWidth = '500px';
+  const items = [['coffee', 'Coffee shop'], ['shawarma', 'Shawarma & fast food'], ['sushi', 'Sushi'], ['pizza', 'Pizzeria'], ['bar', 'Bar']];
+  d.innerHTML = `<h2 style="margin:0 0 8px;font-weight:500">New menu</h2><p class="note" style="margin-bottom:14px">Pick a ready starter menu or begin with a basic template.</p>
+    <div class="g2" style="margin-bottom:14px">${items.map(([k, n]) => `<button class="btn btn--ghost" data-pre="${k}" type="button" style="justify-content:flex-start">${n}</button>`).join('')}</div>
+    <div class="row"><button class="btn btn--ghost btn--sm" data-pre="" type="button">Basic menu</button><span class="sp"></span><button class="btn btn--ghost btn--sm" value="no" type="button">Cancel</button></div>`;
+  d.onclick = e => { const b = e.target.closest('[data-pre]'); if (b) { d.close(); createMenu(null, b.dataset.pre || undefined); return; } if (e.target === d || e.target.closest('[value="no"]')) d.close(); };
+  d.showModal();
+}
+async function createMenu(theme, preset) {
   const p = plan(); if (MENUS.length >= p.menus) { toast(`Your ${p.name} plan holds ${p.menus} menu${p.menus > 1 ? 's' : ''}`); location.hash = 'plan'; return; }
-  const m = QRS.newMenu(); const pf = { ...(QRSi18n.lang() === 'ru' ? { langs: 'ru,uk,en' } : {}), ...(LS_get('qrs-pref') || {}) }; if (pf.cur) m.currency = pf.cur; if (pf.biz) m.name = pf.biz; if (pf.langs) { m.langs = pf.langs.split(','); m.primary = m.langs[0]; m.langs.forEach(l => m.texts[l] = m.texts[l] || ''); } if (theme && themeOk(theme)) m.theme = theme; if (!themeOk(m.theme)) m.theme = 'classic';
+  const m = QRS.newMenu(), pr = preset && QRS.PRESETS && QRS.PRESETS[preset];
+  const pf = { ...(QRSi18n.lang() === 'ru' ? { langs: 'ru,uk,en' } : {}), ...(LS_get('qrs-pref') || {}) }; if (pf.cur) m.currency = pf.cur; if (pf.biz) m.name = pf.biz; if (pf.langs) { m.langs = pf.langs.split(','); m.primary = m.langs[0]; m.langs.forEach(l => m.texts[l] = m.texts[l] || ''); }
+  if (pr) { m.currency = pr.currency || '₴'; if (!pf.biz) m.name = pr.title; m.langs = ['ru', ...m.langs.filter(l => l !== 'ru')]; m.primary = 'ru'; m.texts.ru = pr.text; m.theme = pr.theme; }
+  if (theme && themeOk(theme)) m.theme = theme; if (!themeOk(m.theme)) m.theme = 'classic';
   m.langs = m.langs.slice(0, p.langs);
   try { await QRS.saveMenu(m); MENUS.unshift(m); sidePlan(); location.hash = 'edit/' + m.id; } catch (e) { toast('Could not create: ' + e.message); }
 }
@@ -332,7 +346,7 @@ async function createMenu(theme) {
 /* ---------- редактор ---------- */
 const FLAGS = [['veg', 'Veg'], ['vegan', 'Vegan'], ['hot', 'Spicy'], ['new', 'New'], ['top', 'Top'], ['out', 'Sold out']];
 const LAYOUTS = () => ['list', 'cards', 'grid', ...Object.keys(window.MenuLayouts || {})];
-const toText = secs => secs.map(s => ['## ' + (s.title || 'Section'), ...s.dishes.filter(d => d.name.trim()).map(d => `${d.nr ? d.nr + '. ' : ''}${d.name} | ${d.desc || ''} | ${d.price || ''} | ${(d.flags || []).join(' ')}`.replace(/(\s\|\s*)+$/, ''))].join('\n')).join('\n');
+const toText = secs => secs.map(s => ['## ' + (s.title || 'Section'), ...s.dishes.filter(d => d.name.trim()).map(d => `${d.nr ? d.nr + '. ' : ''}${d.name} | ${d.desc || ''} | ${d.price || ''} | ${[...(d.flags || []), ...(d.allergens || [])].join(' ')}`.replace(/(\s\|\s*)+$/, ''))].join('\n')).join('\n');
 const liveUrl = m => m.ghUrl || menuUrl(m);
 function vEdit(id) {
   CUR = MENUS.find(m => m.id === id); if (!CUR) { location.hash = 'menus'; return; }
@@ -416,7 +430,7 @@ function vEdit(id) {
     const TS = draw.state || (draw.state = {}); const isMain = lang === m.primary;
     if (!TS[lang] || TS['@' + lang] !== (m.texts[lang] || '')) { TS[lang] = MenuGen.parseMenu(m.texts[lang]); TS['@' + lang] = m.texts[lang] || ''; }
     const secs = TS[lang];
-    if (!secs.length) secs.push({ title: '', dishes: [{ nr: '', name: '', desc: '', price: '', flags: [] }] });
+    if (!secs.length) secs.push({ title: '', dishes: [{ nr: '', name: '', desc: '', price: '', flags: [], allergens: [] }] });
     const save = () => { m.texts[lang] = toText(secs); TS['@' + lang] = m.texts[lang]; changed(); stats(); };
     box.innerHTML = secs.map((s, i) => `<div class="tsec" data-s="${i}">
       <div class="row"><input class="input tsec__t" data-f="title" value="${esc(s.title)}" placeholder="Section, e.g. Coffee" aria-label="Section title"><button class="ico" data-act="delsec" type="button" aria-label="Delete section">×</button></div>
@@ -425,7 +439,7 @@ function vEdit(id) {
         <input class="input" data-f="desc" value="${esc(d.desc)}" placeholder="Description" aria-label="Description">
         ${isMain ? `<input class="input trow__p" data-f="price" value="${esc(d.price)}" placeholder="0,00" inputmode="decimal" aria-label="Price">` : '<span></span>'}
         <div class="trow__f">${isMain ? FLAGS.map(([f, n]) => `<button class="flag${d.flags.includes(f) ? ' is-on' : ''}" data-flag="${f}" type="button" aria-pressed="${d.flags.includes(f)}">${n}</button>`).join('') : ''}</div>
-        <button class="ico" data-act="deldish" type="button" aria-label="Delete dish">×</button></div>`).join('')}
+        <div class="trow__a"><button class="ico ico--dup" data-act="dupdish" type="button" aria-label="Duplicate dish" title="Duplicate dish"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button class="ico" data-act="deldish" type="button" aria-label="Delete dish">×</button></div></div>`).join('')}
       <button class="btn btn--ghost btn--sm" data-act="adddish" type="button">+ Dish</button></div>`).join('') + `<button class="btn btn--ghost btn--sm" data-act="addsec" type="button">+ Section</button>
       ${isMain ? '' : '<p class="note">Prices and tags come from the main language.</p>'}`;
     box.oninput = e => { const f = e.target.dataset.f; if (!f) return; const si = +e.target.closest('[data-s]').dataset.s, r = e.target.closest('[data-d]');
@@ -433,23 +447,32 @@ function vEdit(id) {
     box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const se = b.closest('[data-s]'), si = se ? +se.dataset.s : -1, r = b.closest('[data-d]');
       if (b.dataset.flag) { const d = secs[si].dishes[+r.dataset.d]; d.flags = d.flags.includes(b.dataset.flag) ? d.flags.filter(x => x !== b.dataset.flag) : [...d.flags, b.dataset.flag]; save(); draw(); return; }
       const a = b.dataset.act; if (!a) return;
-      if (a === 'adddish') secs[si].dishes.push({ nr: '', name: '', desc: '', price: '', flags: [] });
-      if (a === 'deldish') secs[si].dishes.splice(+r.dataset.d, 1);
-      if (a === 'addsec') secs.push({ title: '', dishes: [{ nr: '', name: '', desc: '', price: '', flags: [] }] });
+      const di = r ? +r.dataset.d : -1;
+      if (a === 'adddish') secs[si].dishes.push({ nr: '', name: '', desc: '', price: '', flags: [], allergens: [] });
+      if (a === 'dupdish') { const src = secs[si].dishes[di]; secs[si].dishes.splice(di + 1, 0, { ...src, flags: [...(src.flags || [])], allergens: [...(src.allergens || [])] }); }
+      if (a === 'deldish') secs[si].dishes.splice(di, 1);
+      if (a === 'addsec') secs.push({ title: '', dishes: [{ nr: '', name: '', desc: '', price: '', flags: [], allergens: [] }] });
       if (a === 'delsec') secs.splice(si, 1);
-      save(); draw(); if (a === 'adddish' || a === 'addsec') { const ins = $$('#dishes [data-f="' + (a === 'addsec' ? 'title' : 'name') + '"]'); const t = a === 'addsec' ? ins[ins.length - 1] : [...se.querySelectorAll('[data-f="name"]')].pop(); t && t.focus(); } };
+      save(); draw();
+      if (a === 'adddish' || a === 'addsec') { const ins = $$('#dishes [data-f="' + (a === 'addsec' ? 'title' : 'name') + '"]'); const t = a === 'addsec' ? ins[ins.length - 1] : [...box.querySelectorAll(`[data-s="${si}"] [data-f="name"]`)].pop(); t && t.focus(); }
+      if (a === 'dupdish') { const t = box.querySelector(`[data-s="${si}"] [data-d="${di + 1}"] [data-f="name"]`); t && t.focus(); } };
+    box.onkeydown = e => { if (e.key !== 'Enter' || e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return; const r = e.target.closest('[data-d]'), se = e.target.closest('[data-s]'); if (!r || !se || e.target.tagName !== 'INPUT') return; e.preventDefault(); const si = +se.dataset.s, di = +r.dataset.d; secs[si].dishes.splice(di + 1, 0, { nr: '', name: '', desc: '', price: '', flags: [], allergens: [] }); save(); draw(); const t = box.querySelector(`[data-s="${si}"] [data-d="${di + 1}"] [data-f="name"]`); t && t.focus(); };
   };
   const stats = () => { const st = MenuGen.parseMenu(m.texts[m.primary]); $('#stats').textContent = `${st.length} sections · ${st.reduce((a, s) => a + s.dishes.length, 0)} dishes`; };
   $('#ltabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { lang = b.dataset.l; draw(); } };
   $$('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; localStorage.setItem('qrs-edmode', mode); draw(); });
   $('#photo').onclick = () => !gate('photo') && photoDlg(lang, rows => { m.texts[lang] = ((m.texts[lang] || '').trim() + '\n' + rows).trim(); changed(); draw(); stats(); });
-  $('#paste').onclick = () => !gate('photo') && pasteDlg(rows => { m.texts[lang] = ((m.texts[lang] || '').trim() + '\n' + rows).trim(); changed(); draw(); });
+  $('#paste').onclick = () => !gate('photo') && pasteDlg(rows => { m.texts[lang] = ((m.texts[lang] || '').trim() + '\n' + rows).trim(); changed(); draw(); stats(); });
   draw(); stats();
 
   $('#copy').addEventListener('click', e => { if (gate('publish')) e.stopImmediatePropagation(); }, true);
   $('#copy').onclick = () => navigator.clipboard.writeText(liveUrl(m)).then(() => toast('Link copied'));
-  const so = $('#slug-ok'); if (so) so.onclick = async () => { if (gate('publish')) return; const v = $('#f-slug').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+  const TR = { а: 'a', б: 'b', в: 'v', г: 'g', ґ: 'g', д: 'd', е: 'e', є: 'ye', ё: 'e', ж: 'zh', з: 'z', и: 'i', і: 'i', ї: 'yi', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+  const so = $('#slug-ok'); if (so) so.onclick = async () => { if (gate('publish')) return; const raw = $('#f-slug').value.trim().toLowerCase();
+    const v = raw.replace(/[а-яёіїєґ]/g, c => TR[c] ?? '').replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    if (raw && !v) return toast('Short link: use a–z, 0–9 and dashes');
     const old = m.slug; m.slug = v; try { await QRS.saveMenu(m); $('#f-slug').value = v; $('#qr').innerHTML = qrSvg(liveUrl(m)); toast(v ? 'Short link saved' : 'Short link removed'); } catch (e) { m.slug = old; toast(e.message); } };
+  $('#gh').addEventListener('click', e => { if (gate('publish')) e.stopImmediatePropagation(); }, true);
   $('#tables').onclick = () => { if (gate('publish')) return; const d = $('#dlg'); d.style.maxWidth = '440px';
     d.innerHTML = `<h2 style="margin:0 0 8px;font-weight:500">QR codes for tables</h2><p class="note" style="margin-bottom:12px">Each table gets its own code. Orders and waiter calls show the table number.</p>
       <div class="field"><label for="tb-n">Number of tables</label><input class="input" id="tb-n" type="number" min="1" max="60" value="10"></div>
@@ -465,7 +488,6 @@ function vEdit(id) {
   $('#dl-html').addEventListener('click', e => { if (gate('publish')) e.stopImmediatePropagation(); }, true);
   $('#dl-html').onclick = () => dl(slug(m.name) + '.html', html(m), 'text/html');
   if ($('#pub')) $('#pub').onclick = () => { if (!m.published && gate('publish')) return; m.published = !m.published; $('#pub').textContent = m.published ? 'Unpublish' : 'Publish online'; changed(true); toast(m.published ? 'Live: the QR opens on any phone' : 'Menu unpublished'); };
-  $('#gh').addEventListener('click', e => { if (gate('publish')) e.stopImmediatePropagation(); }, true);
   $('#gh').onclick = () => LS_get('qrs-gh') ? ghPublish(m) : (location.hash = 'integrations');
   $('#del').onclick = () => confirmDlg(`Delete “${m.name}”? The QR code stops working.`, async () => { await QRS.deleteMenu(m.id); MENUS = MENUS.filter(x => x.id !== m.id); sidePlan(); location.hash = 'menus'; toast('Menu deleted'); });
   paint(true);
@@ -480,8 +502,9 @@ function paint(first) {
   const ph = $('#phone'), old = ph.querySelector('iframe'); let y = 0; try { y = first || !old ? 0 : old.contentWindow.scrollY; } catch (e) {}
   const f = previewFrame(m); f.loading = 'eager'; f.onload = () => { try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
   ph.replaceChildren(f);
-  $('#qr').innerHTML = qrSvg(liveUrl(m)); if (!plan().publish) { $('#qr').style.filter = 'blur(5px)'; $('#qrnote').textContent = 'Building is free. Publishing, the QR code and the link are on Pro.'; }
-  $('#qrnote').innerHTML = m.ghUrl ? `Live at <a href="${esc(m.ghUrl)}" target="_blank" rel="noopener">${esc(m.ghUrl.replace('https://', ''))}</a>` : QRS.LIVE ? (m.published ? 'Live: the QR opens on any phone.' : '<b>Publish first.</b> The QR opens once the menu is online.') : '<b>Publish first.</b> Until the menu is online the QR only opens on this computer.';
+  $('#qr').innerHTML = qrSvg(liveUrl(m));
+  if (!plan().publish) { $('#qr').style.filter = 'blur(5px)'; $('#qrnote').textContent = 'Building is free. Publishing, the QR code and the link are on Pro.'; }
+  else { $('#qr').style.filter = ''; $('#qrnote').innerHTML = m.ghUrl ? `Live at <a href="${esc(m.ghUrl)}" target="_blank" rel="noopener">${esc(m.ghUrl.replace('https://', ''))}</a>` : QRS.LIVE ? (m.published ? 'Live: the QR opens on any phone.' : '<b>Publish first.</b> The QR opens once the menu is online.') : '<b>Publish first.</b> Until the menu is online the QR only opens on this computer.'; }
 }
 function changed(now) {
   CUR.plan = U.plan; $('#save').textContent = 'Saving…'; clearTimeout(saveT); clearTimeout(paint.t); paint.t = setTimeout(paint, 250);
@@ -490,7 +513,7 @@ function changed(now) {
 function pasteDlg(done) {
   const d = $('#dlg'); d.innerHTML = `<h2 style="margin:0 0 8px;font-weight:500">Paste from a spreadsheet</h2><p class="note" style="margin-bottom:12px">Copy columns from Excel or Google Sheets: <b>dish, description, price</b>. A row with only one cell becomes a section title.</p>
     <textarea class="input" id="pz" style="min-height:180px" placeholder="Coffee&#10;Espresso	double shot	2,60&#10;Cappuccino		3,40"></textarea><div class="row" style="margin-top:14px"><span class="note" id="pzn"></span><span class="sp"></span><button class="btn btn--ghost" value="no" type="button">Cancel</button><button class="btn" value="yes" type="button">Add dishes</button></div>`;
-  const conv = t => t.split(/\r?\n/).map(l => l.split('\t').map(c => c.trim())).filter(c => c.some(Boolean)).map(c => { const f = c.filter(Boolean); if (f.length === 1 && !/\d/.test(f[0])) return '## ' + f[0]; const price = c.find((x, i) => i > 0 && /^\d+([.,]\d{1,2})?\s*[€₴$£]?$/.test(x)) || ''; const rest = c.filter(x => x && x !== price); return `${rest[0] || ''} | ${rest.slice(1).join(', ')} | ${price}`; }).join('\n');
+  const conv = t => t.split(/\r?\n/).map(l => l.split('\t').map(c => c.trim())).filter(c => c.some(Boolean)).map(c => { const f = c.filter(Boolean); if (f.length === 1) return '## ' + f[0]; const pi = c.findIndex((x, i) => i > 0 && /^\d+([.,]\d{1,2})?\s*(?:[€₴₽₺₫$£]|zł)?$/i.test(x)); const price = pi > 0 ? c[pi] : ''; const rest = c.filter((x, i) => x && i !== pi); return `${rest[0] || ''} | ${rest.slice(1).join(', ')} | ${price}`; }).join('\n');
   d.querySelector('#pz').oninput = e => { const r = conv(e.target.value); $('#pzn').textContent = r ? r.split('\n').filter(l => !l.startsWith('##')).length + ' dishes found' : ''; };
   d.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target === d) d.close(); return; } if (b.value === 'yes') { const r = conv(d.querySelector('#pz').value); if (r) done(r); } d.close(); };
   d.showModal();
@@ -595,7 +618,7 @@ function vTemplates() {
     const ol = e.target.closest('[data-openlay]'); if (ol) { e.preventDefault(); const w = window.open('', '_blank'); if (w) { w.document.write(html(demoWith({ layout: ol.dataset.openlay }))); w.document.close(); } return; }
     const ul = e.target.closest('[data-uselay]'); if (ul) { const l = ul.dataset.uselay; if (!layoutOk(l)) return gate('layouts');
       if (target) { target.layout = l; await QRS.saveMenu(target); location.hash = 'edit/' + target.id; toast('Template applied'); } else { await createMenu('classic'); if (CUR) { CUR.layout = l; await QRS.saveMenu(CUR); vEdit(CUR.id); } } return; }
-    const pb = e.target.closest('[data-pal]'); if (pb) { const k = pb.dataset.pal; if (!themeOk(k)) return gate('custom');
+    const pb = e.target.closest('[data-pal]'); if (pb) { const k = pb.dataset.pal; if (!themeOk(k)) return gate('proTemplates');
       if (target) { target.theme = k; delete target.colors; await QRS.saveMenu(target); toast('Colours applied'); vTemplates(); } else createMenu(k); return; }
     const uf = e.target.closest('[data-usefx]'); if (uf) { if (gate('effects')) return; if (!target) return toast('Open a menu first, then add effects');
       const set = new Set(target.effects || []); set.has(uf.dataset.usefx) ? set.delete(uf.dataset.usefx) : set.add(uf.dataset.usefx); target.effects = [...set]; await QRS.saveMenu(target); vTemplates(); toast('Saved'); }
