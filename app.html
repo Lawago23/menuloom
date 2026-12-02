@@ -38,6 +38,7 @@ a{color:inherit}
 .gbtn{min-height:50px;border-radius:12px;border:1px solid var(--line);background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:500;cursor:pointer;transition:box-shadow .2s,transform .15s}
 .gbtn:hover{box-shadow:0 6px 20px -10px rgba(0,0,0,.35);transform:translateY(-1px)}
 .gbtn svg{width:20px;height:20px}
+.err{color:var(--warn);font-size:13px;min-height:0}.err:empty{display:none}.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;justify-self:start;padding:0;min-height:32px}
 .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .field{display:grid;gap:6px}.field label{font-size:13px;color:var(--muted)}
 .input,select.input,textarea.input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-size:15px}
@@ -183,22 +184,37 @@ function previewFrame(proj, cls = '') { const f = document.createElement('iframe
 function themeOk(id) { return !T[id].pro || plan().proTemplates; }
 
 /* ---------- вход ---------- */
-function renderAuth() {
+function renderAuth(mode = 'signin') {
+  const t = { signin: ['Welcome back', 'Sign in'], signup: ['Create your account', 'Create account'], reset: ['Reset your password', 'Send reset link'] }[mode];
   $('#root').innerHTML = `<div class="auth">
     <aside class="auth__side"><a class="logo" href="index.html" style="color:var(--on);padding:0"><i style="background:var(--on)"></i>Menuloom</a>
       <h2>Your menu, live on every table in ten minutes.</h2><div class="auth__phones" id="phones"></div><p class="mono" style="color:#bbbfaf;position:relative">90 templates · 7 languages · WhatsApp orders</p></aside>
-    <main class="auth__main"><div class="auth__box">
-      <h1>Sign in</h1><p class="note">Use your Google account. We only read your name, email and photo.</p>
-      <button class="gbtn" id="google" type="button">${ICON.g}Continue with Google</button>
-      ${QRS.LIVE ? '' : '<p class="note note--warn" id="gnote" hidden>Google sign-in switches on when the server keys are added (js/config.js). Use the demo account below meanwhile: it lives in this browser only.</p>'}
-      <div class="or">or try it without an account</div>
-      <div class="field"><label for="dn">Your name</label><input class="input" id="dn" autocomplete="name" placeholder="Olena"></div>
-      <button class="btn btn--ghost" id="demo" type="button">Open demo workspace</button>
-      <p class="note">By continuing you accept the <a href="index.html#terms">terms</a>.</p>
-    </div></main></div>`;
-  const ph = $('#phones'); ['sumi', 'espresso'].forEach(k => ph.appendChild(previewFrame(QRDemos.demoProject(k))));
-  $('#google').onclick = async () => { try { await QRS.signInGoogle(); } catch (e) { const n = $('#gnote'); if (n) { n.hidden = false; } else toast('Sign-in failed: ' + e.message); } };
-  $('#demo').onclick = () => { U = QRS.signInDemo($('#dn').value.trim() || 'Demo'); boot(); };
+    <main class="auth__main"><form class="auth__box" id="af" novalidate>
+      <h1>${t[0]}</h1>
+      ${mode === 'reset' ? '<p class="note">We send a link to set a new password.</p>' : `<button class="gbtn" id="google" type="button">${ICON.g}Continue with Google</button><p class="note note--warn" id="gnote" hidden></p><div class="or">or with email</div>`}
+      <div class="field"><label for="ae">Email</label><input class="input" id="ae" type="email" autocomplete="email" required placeholder="you@cafe.com"><span class="err" id="ae-e"></span></div>
+      ${mode === 'reset' ? '' : `<div class="field"><label for="ap">Password</label><input class="input" id="ap" type="password" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" minlength="8" required placeholder="At least 8 characters"><span class="err" id="ap-e"></span></div>`}
+      <button class="btn" id="go" type="submit">${t[1]}</button>
+      <p class="note" id="amsg" role="status"></p>
+      <div class="row" style="justify-content:space-between">${mode === 'signin' ? '<a href="#" data-m="signup">Create an account</a><a href="#" data-m="reset">Forgot password?</a>' : '<a href="#" data-m="signin">I already have an account</a>'}</div>
+      ${mode === 'signin' ? '<button class="linkbtn" id="magic" type="button">Email me a sign-in link instead</button>' : ''}
+      <div class="or">or</div><button class="btn btn--ghost" id="demo" type="button">Try the demo without an account</button>
+    </form></main></div>`;
+  const ph = $('#phones'); ['dock', 'espresso'].forEach(k => ph.appendChild(previewFrame(QRDemos.demoProject(k))));
+  $$('[data-m]').forEach(a => a.onclick = e => { e.preventDefault(); renderAuth(a.dataset.m); });
+  const msg = (m, bad) => { const el = $('#amsg'); el.textContent = m; el.classList.toggle('note--warn', !!bad); };
+  const g = $('#google'); if (g) g.onclick = async () => { if (!QRS.LIVE) return msg('Sign-in needs the online mode.', 1); try { await QRS.signInGoogle(); } catch (e) { const n = $('#gnote'); n.hidden = false; n.textContent = /provider is not enabled/i.test(e.message) ? 'Google sign-in is being switched on. Use email for now.' : e.message; } };
+  const check = () => { let ok = true; const e = $('#ae'), p = $('#ap');
+    $('#ae-e').textContent = /^\S+@\S+\.\S+$/.test(e.value.trim()) ? '' : (ok = false, 'Enter a valid email');
+    if (p) $('#ap-e').textContent = p.value.length >= 8 ? '' : (ok = false, 'At least 8 characters'); return ok; };
+  $('#af').onsubmit = async e => { e.preventDefault(); if (!check()) return; const b = $('#go'); b.disabled = true; msg('');
+    try { const r = await QRS.emailAuth(mode, $('#ae').value.trim(), $('#ap') ? $('#ap').value : '');
+      if (r === 'in') return boot();
+      msg(r === 'confirm' ? 'Check your inbox: confirm the email, then you are signed in.' : 'Link sent. Check your inbox.');
+    } catch (err) { msg(/invalid login/i.test(err.message) ? 'Wrong email or password.' : /registered/i.test(err.message) ? 'This email already has an account. Sign in instead.' : err.message, 1); }
+    b.disabled = false; };
+  const mg = $('#magic'); if (mg) mg.onclick = async () => { if (!/^\S+@\S+\.\S+$/.test($('#ae').value.trim())) { $('#ae-e').textContent = 'Enter your email first'; return; } try { await QRS.emailAuth('magic', $('#ae').value.trim()); msg('Sign-in link sent. Check your inbox.'); } catch (err) { msg(err.message, 1); } };
+  $('#demo').onclick = () => { localStorage.setItem('qrs-mode', 'demo'); QRS.signInDemo('Demo'); location.reload(); };
 }
 
 /* ---------- оболочка ---------- */
@@ -218,7 +234,7 @@ function renderShell() {
   $('#mebtn').onclick = e => { e.stopPropagation(); const p = $('#pop'); p.classList.toggle('is-on'); $('#mebtn').setAttribute('aria-expanded', p.classList.contains('is-on')); };
   document.addEventListener('click', () => $('#pop') && $('#pop').classList.remove('is-on'));
   $('#uitog').onclick = () => { localStorage.setItem('qrs-ui', document.documentElement.dataset.ui === 'dark' ? 'light' : 'dark'); applyUi(); }; applyUi();
-  $('#out').onclick = async () => { await QRS.signOut(); U = null; renderAuth(); };
+  $('#out').onclick = async () => { await QRS.signOut(); localStorage.removeItem('qrs-mode'); U = null; location.hash = ''; location.reload(); };
   $('#burger').onclick = () => { const s = $('#side'); s.classList.toggle('is-on'); $('#burger').setAttribute('aria-expanded', s.classList.contains('is-on')); };
   $('#side').addEventListener('click', e => { if (e.target.closest('a')) $('#side').classList.remove('is-on'); });
   sidePlan();
@@ -243,7 +259,7 @@ function vMenus() {
   $('#view').innerHTML = `<div class="cards">${MENUS.map(m => `<a class="card" href="#edit/${esc(m.id)}"><div class="thumb" data-id="${esc(m.id)}"></div>
       <div class="row"><h3>${esc(m.name)}</h3><span class="sp"></span><span class="pill ${m.published ? 'pill--on' : ''}">${m.published ? 'Live' : 'Draft'}</span></div>
       <span class="note">${esc((T[m.theme] || {}).label || m.theme)} · ${m.langs.map(l => LANGS[l].short).join(' ')} · edited ${new Date(m.updated || Date.now()).toLocaleDateString()}</span></a>`).join('')}
-    <a class="card card--link upsell" href="mailto:hello@menuloom.example?subject=Full%20website"><span class="mono">Done for you</span><h3>Need a full website for your place?</h3><p class="note">We build a site on your own domain with this menu inside, photos, map and booking. 149 € once, ready in 48 hours.</p><span class="btn btn--sm" style="justify-self:start">Ask for a website</span></a>
+    <a class="card card--link upsell" href="https://t.me/mehanik001k" target="_blank" rel="noopener"><span class="mono">Done for you</span><h3>Want a full website, built for you?</h3><p class="note">The Menuloom team builds a personal website for your place: your domain, this menu inside, photos, map and booking. Made by professional developers, from 149 € once.</p><span class="btn btn--sm" style="justify-self:start">Write us on Telegram</span></a>
     <button class="card card--new" id="new" type="button"${full ? ' aria-disabled="true"' : ''}><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
       <b>${full ? 'Menu limit reached' : 'New menu'}</b><span class="note">${full ? `${p.name} holds ${p.menus} menu${p.menus > 1 ? 's' : ''}. Upgrade for more.` : 'Start from a template, edit the text, print the QR.'}</span></button></div>`;
   $$('.thumb[data-id]').forEach(t => { const m = MENUS.find(x => x.id === t.dataset.id); t.appendChild(previewFrame(m)); });
@@ -289,7 +305,7 @@ function vEdit(id) {
   <aside class="ed__side"><div class="phone" id="phone"></div>
     <div class="box"><div class="qrbox"><div id="qr"></div><div style="display:grid;gap:8px">
       <div class="note" id="qrnote"></div>
-      <div class="row"><button class="btn btn--sm" id="gh" type="button">${gh ? 'Publish to GitHub' : 'Connect GitHub'}</button><button class="btn btn--ghost btn--sm" id="dl-svg" type="button">Download QR</button></div>
+      <div class="row">${QRS.LIVE ? `<button class="btn btn--sm" id="pub" type="button">${m.published ? 'Unpublish' : 'Publish online'}</button>` : ''}<button class="btn ${QRS.LIVE ? 'btn--ghost ' : ''}btn--sm" id="gh" type="button">${gh ? 'Publish to GitHub' : 'Connect GitHub'}</button><button class="btn btn--ghost btn--sm" id="dl-svg" type="button">Download QR</button></div>
       <div class="row"><button class="btn btn--ghost btn--sm" id="copy" type="button">Copy link</button><button class="btn btn--ghost btn--sm" id="dl-html" type="button">Export HTML</button><button class="btn btn--danger btn--sm" id="del" type="button">Delete</button></div></div></div>
       ${p.badge ? '<p class="note">Free menus show a small Menuloom mark at the bottom.</p>' : ''}</div></aside></div>`;
   const set = (k, v) => { if (k === 'tag') m.tagline = { ...(m.tagline || {}), [m.primary]: v }; else m[k] = v; changed(); };
@@ -341,6 +357,7 @@ function vEdit(id) {
   $('#copy').onclick = () => navigator.clipboard.writeText(liveUrl(m)).then(() => toast('Link copied'));
   $('#dl-svg').onclick = () => dl(slug(m.name) + '-qr.svg', qrSvg(liveUrl(m)), 'image/svg+xml');
   $('#dl-html').onclick = () => dl(slug(m.name) + '.html', html(m), 'text/html');
+  if ($('#pub')) $('#pub').onclick = () => { m.published = !m.published; $('#pub').textContent = m.published ? 'Unpublish' : 'Publish online'; changed(true); toast(m.published ? 'Live: the QR opens on any phone' : 'Menu unpublished'); };
   $('#gh').onclick = () => LS_get('qrs-gh') ? ghPublish(m) : (location.hash = 'integrations');
   $('#del').onclick = () => confirmDlg(`Delete “${m.name}”? The QR code stops working.`, async () => { await QRS.deleteMenu(m.id); MENUS = MENUS.filter(x => x.id !== m.id); sidePlan(); location.hash = 'menus'; toast('Menu deleted'); });
   paint(true);
@@ -356,7 +373,7 @@ function paint(first) {
   const f = previewFrame(m); f.loading = 'eager'; f.onload = () => { try { f.contentWindow.scrollTo(0, y); } catch (e) {} };
   ph.replaceChildren(f);
   $('#qr').innerHTML = qrSvg(liveUrl(m));
-  $('#qrnote').innerHTML = m.ghUrl ? `Live at <a href="${esc(m.ghUrl)}" target="_blank" rel="noopener">${esc(m.ghUrl.replace('https://', ''))}</a>` : QRS.LIVE ? 'The QR opens this menu once it is published.' : '<b>Publish first.</b> Until the menu is online the QR only opens on this computer.';
+  $('#qrnote').innerHTML = m.ghUrl ? `Live at <a href="${esc(m.ghUrl)}" target="_blank" rel="noopener">${esc(m.ghUrl.replace('https://', ''))}</a>` : QRS.LIVE ? (m.published ? 'Live: the QR opens on any phone.' : '<b>Publish first.</b> The QR opens once the menu is online.') : '<b>Publish first.</b> Until the menu is online the QR only opens on this computer.';
 }
 function changed(now) {
   CUR.plan = U.plan; $('#save').textContent = 'Saving…'; clearTimeout(saveT); clearTimeout(paint.t); paint.t = setTimeout(paint, 250);
@@ -501,7 +518,9 @@ function applyUi() { const v = localStorage.getItem('qrs-ui') || 'auto'; const d
 applyUi();
 
 async function boot() {
+  if (QRS.LIVE) QRS.onRecovery(() => { const d = $('#dlg'); d.innerHTML = '<h2 style="margin:0 0 12px;font-weight:500">Set a new password</h2><input class="input" id="np" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn" id="npb" type="button">Save password</button></div>'; d.showModal(); $('#npb').onclick = async () => { const v = $('#np').value; if (v.length < 8) return toast('At least 8 characters'); try { await QRS.setPassword(v); d.close(); toast('Password saved'); } catch (e) { toast(e.message); } }; });
   U = await QRS.currentUser();
+  if (/access_token|type=|error=/.test(location.hash)) history.replaceState(null, '', location.pathname + '#menus');
   if (!U) return renderAuth();
   try { MENUS = await QRS.listMenus(); } catch (e) { MENUS = []; toast('Could not load menus: ' + e.message); }
   renderShell(); route();

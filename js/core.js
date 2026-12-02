@@ -5,7 +5,7 @@ const PLANS = {
   business: { id: 'business', name: 'Business', price: 29, year: 249, menus: 15, langs: 7, proTemplates: true, mix: true, whatsapp: true, badge: false }
 };
 const cfg = window.QRS_CONFIG || {};
-const LIVE = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
+const LIVE = !!(cfg.supabaseUrl && cfg.supabaseAnonKey) && localStorage.getItem('qrs-mode') !== 'demo';
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
 const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
 
@@ -31,6 +31,15 @@ async function signInGoogle() {
   const c = await client();
   await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname.replace(/[^/]*$/, '') + 'app.html' } });
 }
+async function emailAuth(mode, email, password) {
+  const c = await client(); const redirect = location.origin + location.pathname;
+  if (mode === 'magic') { const { error } = await c.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } }); if (error) throw error; return 'sent'; }
+  if (mode === 'signup') { const { data, error } = await c.auth.signUp({ email, password, options: { emailRedirectTo: redirect } }); if (error) throw error; return data.session ? 'in' : 'confirm'; }
+  if (mode === 'reset') { const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: redirect }); if (error) throw error; return 'sent'; }
+  const { error } = await c.auth.signInWithPassword({ email, password }); if (error) throw error; return 'in';
+}
+async function onRecovery(cb) { const c = await client(); c.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') cb(); }); }
+async function setPassword(password) { const c = await client(); const { error } = await c.auth.updateUser({ password }); if (error) throw error; }
 function signInDemo(name, email) {
   const u = { id: 'local', email: email || 'demo@local', name: name || 'Demo', avatar: '', plan: 'free', since: new Date().toISOString(), provider: 'demo' };
   LS.set('qrs-user', u); return u;
@@ -67,4 +76,4 @@ function newMenu() {
     texts: { en: '## Coffee\nEspresso | double shot | 2,60 | top\nCappuccino | | 3,40\n## Cakes\nCheesecake | | 4,90 | veg', uk: '## Кава\nЕспресо | подвійний | 2,60\nКапучино | | 3,40\n## Десерти\nЧізкейк | | 4,90' },
     hours: '', address: '', phone: '', whatsapp: '', published: false, scans: 0 };
 }
-window.QRS = { PLANS, LIVE, currentUser, signInGoogle, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid };
+window.QRS = { PLANS, LIVE, currentUser, signInGoogle, emailAuth, onRecovery, setPassword, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid };
