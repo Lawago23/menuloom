@@ -166,6 +166,8 @@ html[data-ui=dark] .input{background:#171b11}html[data-ui=dark] .phone,html[data
 <script src="js/menu-gen.js"></script>
 <script src="js/themes-lib.js"></script>
 <script src="js/demos.js"></script>
+<script src="js/i18n-ru.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/core.js"></script>
 <script src="js/photo-menu.js"></script>
 <script>
@@ -205,7 +207,7 @@ function renderAuth(mode = 'signin') {
       <p class="note" id="amsg" role="status"></p>
       <div class="row" style="justify-content:space-between">${mode === 'signin' ? '<a href="#" data-m="signup">Create an account</a><a href="#" data-m="reset">Forgot password?</a>' : '<a href="#" data-m="signin">I already have an account</a>'}</div>
       ${mode === 'signin' ? '<button class="linkbtn" id="magic" type="button">Email me a sign-in link instead</button>' : ''}
-      <div class="or">or</div><button class="btn btn--ghost" id="demo" type="button">Try the demo without an account</button>
+      <div class="or">or</div><button class="btn btn--ghost" id="demo" type="button">Try the demo without an account</button><button class="linkbtn" id="alang" type="button" data-noi18n>${QRSi18n.lang() === 'ru' ? 'English' : 'Русский'}</button>
     </form></main></div>`;
   if (QRS.LIVE && $('#google')) fetch(QRS_CONFIG.supabaseUrl + '/auth/v1/settings', { headers: { apikey: QRS_CONFIG.supabaseAnonKey } }).then(r => r.json()).then(j => { if (!(j.external && j.external.google)) { $('#google').remove(); const o = $('.or'); if (o) o.textContent = 'sign in with email'; } }).catch(() => {});
   const ph = $('#phones'); ['dock', 'espresso'].forEach(k => ph.appendChild(previewFrame(QRDemos.demoProject(k))));
@@ -222,6 +224,7 @@ function renderAuth(mode = 'signin') {
     } catch (err) { msg(/invalid login/i.test(err.message) ? 'Wrong email or password.' : /registered/i.test(err.message) ? 'This email already has an account. Sign in instead.' : err.message, 1); }
     b.disabled = false; };
   const mg = $('#magic'); if (mg) mg.onclick = async () => { if (!/^\S+@\S+\.\S+$/.test($('#ae').value.trim())) { $('#ae-e').textContent = 'Enter your email first'; return; } try { await QRS.emailAuth('magic', $('#ae').value.trim()); msg('Sign-in link sent. Check your inbox.'); } catch (err) { msg(err.message, 1); } };
+  $('#alang').onclick = () => QRSi18n.set(QRSi18n.lang() === 'ru' ? 'en' : 'ru');
   $('#demo').onclick = () => { localStorage.setItem('qrs-mode', 'demo'); QRS.signInDemo('Demo'); location.reload(); };
 }
 
@@ -234,7 +237,7 @@ function renderShell() {
       <a href="#menus" data-v="menus">${ICON.menus}Menus</a><a href="#insights" data-v="insights">${ICON.plan}Insights</a><a href="#templates" data-v="templates">${ICON.tpl}Templates</a>
       <a href="#integrations" data-v="integrations">${ICON.int}Integrations</a><a href="#plan" data-v="plan">${ICON.plan}Plan & billing</a><a href="#account" data-v="account">${ICON.acc}Account</a></nav>
     <div class="side__plan" id="sideplan"></div></aside>
-  <div class="main"><header class="top"><button class="btn btn--ghost btn--sm burger" id="burger" aria-label="Open navigation" aria-expanded="false">${ICON.burger}</button><h1 id="vtitle"></h1><span class="sp"></span><button class="btn btn--sm" id="install" type="button" hidden>Install app</button><button class="btn btn--ghost btn--sm" id="uitog" type="button" aria-label="Dark theme" aria-pressed="false">${ICON.moon}</button>
+  <div class="main"><header class="top"><button class="btn btn--ghost btn--sm burger" id="burger" aria-label="Open navigation" aria-expanded="false">${ICON.burger}</button><h1 id="vtitle"></h1><span class="sp"></span><button class="btn btn--sm" id="install" type="button" hidden>Install app</button><button class="btn btn--ghost btn--sm" id="langtog" type="button" data-noi18n aria-label="Language / Язык">${QRSi18n.lang() === 'ru' ? 'EN' : 'RU'}</button><button class="btn btn--ghost btn--sm" id="uitog" type="button" aria-label="Dark theme" aria-pressed="false">${ICON.moon}</button>
     <div class="me"><button id="mebtn" type="button" aria-haspopup="menu" aria-expanded="false"><span class="ava">${U.avatar ? `<img src="${esc(U.avatar)}" alt="">` : initials(U.name)}</span><span>${esc(U.name)}</span></button>
       <div class="pop" id="pop" role="menu"><div class="who"><b>${esc(U.name)}</b><div class="note">${esc(U.email)}</div><div style="margin-top:6px"><span class="pill pill--on">${plan().name}</span></div></div>
         <a href="#account" role="menuitem">Account settings</a><a href="#plan" role="menuitem">Plan & billing</a><button type="button" id="out" role="menuitem">Sign out</button></div></div>
@@ -243,6 +246,7 @@ function renderShell() {
   document.addEventListener('click', () => $('#pop') && $('#pop').classList.remove('is-on'));
   if (window.__bip) { $('#install').hidden = false; $('#install').onclick = async () => { window.__bip.prompt(); await window.__bip.userChoice; window.__bip = null; $('#install').hidden = true; }; }
   else if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone && !localStorage.getItem('qrs-ios-tip')) { localStorage.setItem('qrs-ios-tip', '1'); setTimeout(() => toast('Install: tap Share, then “Add to Home Screen”'), 1500); }
+  $('#langtog').onclick = () => QRSi18n.set(QRSi18n.lang() === 'ru' ? 'en' : 'ru');
   $('#uitog').onclick = () => { localStorage.setItem('qrs-ui', document.documentElement.dataset.ui === 'dark' ? 'light' : 'dark'); applyUi(); }; applyUi();
   $('#out').onclick = async () => { await QRS.signOut(); localStorage.removeItem('qrs-mode'); U = null; location.hash = ''; location.reload(); };
   $('#burger').onclick = () => { const s = $('#side'); s.classList.toggle('is-on'); $('#burger').setAttribute('aria-expanded', s.classList.contains('is-on')); };
@@ -304,7 +308,7 @@ function vMenus() {
 }
 async function createMenu(theme) {
   const p = plan(); if (MENUS.length >= p.menus) { toast(`Your ${p.name} plan holds ${p.menus} menu${p.menus > 1 ? 's' : ''}`); location.hash = 'plan'; return; }
-  const m = QRS.newMenu(); const pf = LS_get('qrs-pref') || {}; if (pf.cur) m.currency = pf.cur; if (pf.biz) m.name = pf.biz; if (pf.langs) { m.langs = pf.langs.split(','); m.primary = m.langs[0]; m.langs.forEach(l => m.texts[l] = m.texts[l] || ''); } if (theme && themeOk(theme)) m.theme = theme; if (!themeOk(m.theme)) m.theme = 'classic';
+  const m = QRS.newMenu(); const pf = { ...(QRSi18n.lang() === 'ru' ? { langs: 'ru,uk,en' } : {}), ...(LS_get('qrs-pref') || {}) }; if (pf.cur) m.currency = pf.cur; if (pf.biz) m.name = pf.biz; if (pf.langs) { m.langs = pf.langs.split(','); m.primary = m.langs[0]; m.langs.forEach(l => m.texts[l] = m.texts[l] || ''); } if (theme && themeOk(theme)) m.theme = theme; if (!themeOk(m.theme)) m.theme = 'classic';
   m.langs = m.langs.slice(0, p.langs);
   try { await QRS.saveMenu(m); MENUS.unshift(m); sidePlan(); location.hash = 'edit/' + m.id; } catch (e) { toast('Could not create: ' + e.message); }
 }
@@ -370,7 +374,7 @@ function vEdit(id) {
   $('#f-gal').value = (m.gallery || []).join('\n'); $('#f-gal').oninput = e => { m.gallery = e.target.value.split('\n').map(x => x.trim()).filter(x => /^https?:\/\//.test(x)).slice(0, 6); changed(); };
   $('#f-lay').onchange = e => { m.layout = e.target.value || undefined; changed(); };
   $('#f-font').onchange = e => { m.fonts = e.target.value || undefined; changed(); };
-  $('#langs').onchange = e => { const l = e.target.value; if (e.target.checked) { if (m.langs.length >= p.langs) { e.target.checked = false; toast(`${p.name} allows ${p.langs} languages`); return; } m.langs.push(l); m.texts[l] = m.texts[l] || ''; } else { if (m.langs.length === 1) { e.target.checked = true; return; } m.langs = m.langs.filter(x => x !== l); if (m.primary === l) m.primary = m.langs[0]; } vEdit(m.id); changed(); };
+  $('#langs').onchange = e => { const l = e.target.value; if (e.target.checked) { if (m.langs.length >= p.langs) { e.target.checked = false; toast(QRSi18n.lang() === 'ru' ? `На тарифе ${p.name} доступно языков: ${p.langs}` : `${p.name} allows ${p.langs} languages`); return; } m.langs.push(l); m.texts[l] = m.texts[l] || ''; } else { if (m.langs.length === 1) { e.target.checked = true; return; } m.langs = m.langs.filter(x => x !== l); if (m.primary === l) m.primary = m.langs[0]; } vEdit(m.id); changed(); };
 
   /* блюда: таблица или текст */
   const draw = () => {
@@ -550,7 +554,7 @@ function vTemplates() {
 /* ---------- тариф ---------- */
 function vPlan() {
   const p = plan(), langsMax = Math.max(0, ...MENUS.map(m => m.langs.length));
-  const feats = { free: ['1 menu with 3 languages', '8 templates, all 13 layouts and 9 font pairs', 'WhatsApp orders from the cart', 'Menu from a photo, Excel or a table', 'Publish to your GitHub, QR download', 'Small Menuloom mark'], pro: ['3 menus: main, breakfast, bar', 'All 7 languages', 'All 114 templates and 74 palettes', 'Sold-out switch from your phone', 'No Menuloom mark', '€79 a year: 3 months free'], business: ['15 menus for branches', 'Everything in Pro', 'Your own domain', 'We build your full website: 149 € once', 'Priority help'] };
+  const feats = { free: ['1 menu with 3 languages', '8 templates, all 13 layouts and 9 font pairs', 'WhatsApp orders and table QR codes', 'EU allergens and diet filters', 'Menu from a photo, Excel or a table', 'Small Menuloom mark'], pro: ['3 menus: main, breakfast, bar', 'All 7 languages', 'All 114 templates', 'Cafe page: about, Wi-Fi, socials, photos', 'Insights and private guest feedback', 'No Menuloom mark', '€79 a year: 3 months free'], business: ['15 menus for branches', 'Everything in Pro', 'Own domain (coming soon)', 'We build your full website: 149 € once', 'Priority help'] };
   $('#view').innerHTML = `<div class="usage">
     <div class="card"><span class="mono">Menus</span><b>${MENUS.length} / ${p.menus}</b><div class="meter${MENUS.length >= p.menus ? ' is-full' : ''}"><i style="width:${Math.min(100, MENUS.length / p.menus * 100)}%"></i></div></div>
     <div class="card"><span class="mono">Languages per menu</span><b>${langsMax} / ${p.langs}</b><div class="meter"><i style="width:${Math.min(100, langsMax / p.langs * 100)}%"></i></div></div>
@@ -585,7 +589,7 @@ function vAccount() {
       <div class="box"><h2>Preferences</h2>
         <div class="field"><label>Dashboard theme</label><div class="tabs" id="a-ui">${[['light', 'Light'], ['dark', 'Dark'], ['auto', 'System']].map(([k, n]) => `<button class="tab${(localStorage.getItem('qrs-ui') || 'auto') === k ? ' is-on' : ''}" data-ui="${k}" type="button">${n}</button>`).join('')}</div></div>
         <div class="field"><label for="a-cur">Default currency</label><select class="input" id="a-cur">${['€', '₴', '$', '£', 'zł', '₺'].map(c => `<option${c === (pref.cur || '€') ? ' selected' : ''}>${c}</option>`).join('')}</select></div>
-        <div class="field"><label for="a-lang">Default menu languages</label><select class="input" id="a-lang">${[['en,uk', 'English + Ukrainian'], ['en,de', 'English + German'], ['uk,ru', 'Ukrainian + Russian'], ['de,en,uk', 'German + English + Ukrainian'], ['pl,en', 'Polish + English']].map(([k, n]) => `<option value="${k}"${k === (pref.langs || 'en,uk') ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>
+        <div class="field"><label for="a-lang">Default menu languages</label><select class="input" id="a-lang">${[['ru,uk,en', 'Russian + Ukrainian + English'], ['ru,en', 'Russian + English'], ['en,uk', 'English + Ukrainian'], ['en,de', 'English + German'], ['uk,ru', 'Ukrainian + Russian'], ['de,en,uk', 'German + English + Ukrainian'], ['pl,en', 'Polish + English']].map(([k, n]) => `<option value="${k}"${k === (pref.langs || (QRSi18n.lang() === 'ru' ? 'ru,uk,en' : 'en,uk')) ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>
       <div class="box"><h2>Connected accounts</h2>
         <div class="conn"><span>Google</span><span class="sp"></span><span class="pill ${U.provider === 'google' ? 'pill--on' : ''}">${U.provider === 'google' ? 'Signed in' : 'Demo account'}</span></div>
         <div class="conn"><span>GitHub</span><span class="sp"></span>${g ? `<span class="pill pill--on">${esc(g.login)}</span>` : '<a class="btn btn--ghost btn--sm" href="#integrations">Connect</a>'}</div>
