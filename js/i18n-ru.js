@@ -359,5 +359,15 @@ window.QRS_RU = {
 "Section photos move slower than the page, for depth.": "Фото разделов движутся медленнее страницы — эффект глубины.",
 "Your tagline runs under the header like a news ticker.": "Ваш слоган бежит под шапкой, как бегущая строка.",
 "Buttons glow in your accent colour, dishes lift on touch.": "Кнопки светятся вашим акцентом, блюда приподнимаются при касании.",
-"A muted looping video behind your name.": "Беззвучное видео по кругу за названием."
+"A muted looping video behind your name.": "Беззвучное видео по кругу за названием.",
+"Neon bar": "Неоновый бар",
+"Receipt": "Кассовый чек",
+"Polaroids": "Полароиды",
+"Split magazine": "Журнальный сплит",
+"Newspaper": "Газета",
+"Glass": "Стекло",
+"Retro diner": "Ретро-дайнер",
+"Fast-food kiosk": "Киоск фастфуда",
+"Cinema intro": "Кино-вступление",
+"Your name huge over a video that plays as guests scroll, like a brand film.": "Огромное название поверх видео, которое идёт вместе со скроллом, как фильм бренда."
 };

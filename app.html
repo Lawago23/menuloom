@@ -346,7 +346,7 @@ function vEdit(id) {
       <div id="f-colors"><div class="row" style="margin-top:6px"><b>Your colours</b>${plan().custom ? '' : ' <span class="pill pill--pro">Pro</span>'}<span class="sp"></span><button class="linkbtn" id="f-colreset" type="button">Reset</button></div>
         <div class="row">${[['bg', 'Background'], ['ink', 'Text'], ['accent', 'Accent']].map(([k, n]) => `<label class="chk" style="gap:8px"><input type="color" data-c="${k}" aria-label="${n}" style="width:34px;height:28px;border:0;background:none;padding:0">${n}</label>`).join('')}</div></div>
       <div id="f-fx" style="margin-top:8px"><div class="row"><b>Effects</b>${plan().effects ? '' : ' <span class="pill pill--pro">Business</span>'}</div>
-        <div class="row">${[['snow', 'Snow'], ['reveal', 'Scroll reveal'], ['parallax', 'Parallax photos'], ['marquee', 'Running line'], ['glow', 'Glow and lift'], ['video', 'Video header']].map(([k, n]) => `<label class="chk"><input type="checkbox" data-fx="${k}">${n}</label>`).join('')}</div>
+        <div class="row">${[['snow', 'Snow'], ['reveal', 'Scroll reveal'], ['parallax', 'Parallax photos'], ['marquee', 'Running line'], ['glow', 'Glow and lift'], ['video', 'Video header'], ['cinema', 'Cinema intro']].map(([k, n]) => `<label class="chk"><input type="checkbox" data-fx="${k}">${n}</label>`).join('')}</div>
         <div class="field"><label for="f-video">Video header link (mp4)</label><input class="input" id="f-video" placeholder="https://…mp4"></div></div>
       <p class="note">Any palette works with any layout and any fonts.</p></div>
     <div class="box"><h2>Place</h2>
@@ -565,8 +565,8 @@ function vIntegrations() {
 /* ---------- шаблоны ---------- */
 let F = 'signature';
 let TAB = 'layouts', TONE = 'all';
-const LAY_NAMES = { list: 'Classic list', cards: 'Cards', grid: 'Photo grid', tabs: 'App tabs', paper: 'Paper', bento: 'Bento', magazine: 'Magazine', swipe: 'Swipe', poster: 'Poster', mask: 'Mask', slats: 'Slats', curtain: 'Curtain', chalk: 'Chalkboard' };
-const FX_CARDS = [['snow', 'Snow', 'Soft snow over the page. Winter, holidays, a cosy mood.'], ['reveal', 'Scroll reveal', 'Dishes rise in one by one as guests scroll.'], ['parallax', 'Parallax photos', 'Section photos move slower than the page, for depth.'], ['marquee', 'Running line', 'Your tagline runs under the header like a news ticker.'], ['glow', 'Glow and lift', 'Buttons glow in your accent colour, dishes lift on touch.'], ['video', 'Video header', 'A muted looping video behind your name.']];
+const LAY_NAMES = { list: 'Classic list', cards: 'Cards', grid: 'Photo grid', tabs: 'App tabs', paper: 'Paper', bento: 'Bento', magazine: 'Magazine', swipe: 'Swipe', poster: 'Poster', mask: 'Mask', slats: 'Slats', curtain: 'Curtain', chalk: 'Chalkboard', neon: 'Neon bar', receipt: 'Receipt', polaroid: 'Polaroids', split: 'Split magazine', newspaper: 'Newspaper', glass: 'Glass', diner: 'Retro diner', kiosk: 'Fast-food kiosk' };
+const FX_CARDS = [['snow', 'Snow', 'Soft snow over the page. Winter, holidays, a cosy mood.'], ['reveal', 'Scroll reveal', 'Dishes rise in one by one as guests scroll.'], ['parallax', 'Parallax photos', 'Section photos move slower than the page, for depth.'], ['marquee', 'Running line', 'Your tagline runs under the header like a news ticker.'], ['glow', 'Glow and lift', 'Buttons glow in your accent colour, dishes lift on touch.'], ['video', 'Video header', 'A muted looping video behind your name.'], ['cinema', 'Cinema intro', 'Your name huge over a video that plays as guests scroll, like a brand film.']];
 function demoWith(extra) { return { ...QRDemos.demoProject((CUR && CUR.theme) || 'classic'), ...extra }; }
 function vTemplates() {
   const target = CUR && MENUS.includes(CUR) ? CUR : null;
