@@ -49,14 +49,16 @@ async function setPlanDemo(plan) { const u = LS.get('qrs-user', null); if (u) { 
 
 /* ---------- меню ---------- */
 async function listMenus() {
-  if (LIVE) { const c = await client(); const { data, error } = await c.from('menus').select('id, data, published, updated_at').order('updated_at', { ascending: false }); if (error) throw error; return data.map(r => ({ id: r.id, published: r.published, updated: r.updated_at, ...r.data })); }
+  if (LIVE) { const c = await client(); const { data, error } = await c.from('menus').select('id, data, published, slug, updated_at').order('updated_at', { ascending: false }); if (error) throw error; return data.map(r => ({ ...r.data, id: r.id, published: r.published, slug: r.slug || '', updated: r.updated_at })); }
   return LS.get('qrs-menus', []);
 }
 async function saveMenu(m) {
   m.updated = new Date().toISOString();
   if (LIVE) {
-    const c = await client(); const { id, published, updated, ...data } = m;
-    const { error } = await c.from('menus').upsert({ id, data, published: !!published, updated_at: updated }); if (error) throw error; return m;
+    const c = await client(); const { id, published, updated, slug, ...data } = m;
+    const { data: row, error } = await c.from('menus').upsert({ id, data, published: !!published, slug: slug || null, updated_at: updated }).select('data').maybeSingle();
+    if (error) throw new Error(/menus_slug_key|duplicate/i.test(error.message) ? 'This short link is taken' : /menus_slug_check/.test(error.message) ? 'Short link: use a–z, 0–9 and dashes' : error.message);
+    if (row && row.data) m.plan = row.data.plan; return m;
   }
   const all = LS.get('qrs-menus', []); const i = all.findIndex(x => x.id === m.id);
   if (i < 0) all.unshift(m); else all[i] = m;
@@ -67,13 +69,23 @@ async function deleteMenu(id) {
   if (LIVE) { const c = await client(); const { error } = await c.from('menus').delete().eq('id', id); if (error) throw error; return; }
   LS.set('qrs-menus', LS.get('qrs-menus', []).filter(x => x.id !== id));
 }
-async function publicMenu(id) {
-  if (LIVE) { const c = await client(); const { data } = await c.from('menus').select('data').eq('id', id).eq('published', true).maybeSingle(); return data && data.data; }
+async function rpc(fn, body) {
+  const cfg = window.QRS_CONFIG; const r = await fetch(cfg.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true });
+  if (!r.ok) throw new Error('rpc ' + fn); return r.status === 204 ? null : r.json();
+}
+/* гостевая страница: без supabase-js, один запрос */
+async function publicMenu(key) {
+  if (LIVE) { const r = await rpc('public_menu', { key }); return r && { ...r.data, id: r.id, plan: r.plan }; }
   const m = LS.get('qrs-menus', []).find(x => x.id === id); return m || null;
 }
+function track(mid, k, t, amt) { if (LIVE) rpc('track', { mid, k, t: t || null, amt: amt == null ? null : amt }).catch(() => {}); }
+async function sendFeedback(mid, s, b, t) { if (LIVE) return rpc('send_feedback', { mid, s, b, t: t || null }); }
+async function menuStats(mid) { if (!LIVE) return []; const c = await client(); const { data, error } = await c.rpc('menu_stats', { mid }); if (error) throw error; return data || []; }
+async function listFeedback() { if (!LIVE) return []; const c = await client(); const { data, error } = await c.from('menu_feedback').select('*').order('created_at', { ascending: false }).limit(100); if (error) throw error; return data; }
+async function deleteFeedback(id) { const c = await client(); await c.from('menu_feedback').delete().eq('id', id); }
 function newMenu() {
   return { id: uid(), name: 'My cafe', tagline: { en: '', uk: '' }, langs: ['en', 'uk'], primary: 'en', theme: 'espresso', currency: '€',
     texts: { en: '## Coffee\nEspresso | double shot | 2,60 | top\nCappuccino | | 3,40\n## Cakes\nCheesecake | | 4,90 | veg', uk: '## Кава\nЕспресо | подвійний | 2,60\nКапучино | | 3,40\n## Десерти\nЧізкейк | | 4,90' },
     hours: '', address: '', phone: '', whatsapp: '', published: false, scans: 0 };
 }
-window.QRS = { PLANS, LIVE, currentUser, signInGoogle, emailAuth, onRecovery, setPassword, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid };
+window.QRS = { PLANS, LIVE, currentUser, signInGoogle, emailAuth, onRecovery, setPassword, signInDemo, signOut, setPlanDemo, listMenus, saveMenu, deleteMenu, publicMenu, newMenu, uid, track, sendFeedback, menuStats, listFeedback, deleteFeedback };

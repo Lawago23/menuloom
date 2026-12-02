@@ -1,16 +1,29 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menu</title><meta name="robots" content="noindex">
+<title>Menu</title>
 <style>body{margin:0;font:16px system-ui;display:grid;place-items:center;min-height:100vh;background:#ecebe7;color:#38450f}</style></head>
 <body><p id="msg">Loading menu…</p>
-<script src="js/config.js"></script><script src="js/layouts.js"></script><script src="js/menu-gen.js"></script><script src="js/themes-lib.js"></script><script src="js/core.js"></script>
+<script src="js/config.js"></script><script src="js/layouts.js"></script><script src="js/menu-gen.js"></script><script src="js/themes-lib.js"></script><script src="js/site-blocks.js" onerror="this.remove()"></script><script src="js/core.js"></script>
 <script>
 (async () => {
-  const id = new URLSearchParams(location.search).get('id');
-  const m = id && await QRS.publicMenu(id).catch(() => null);
+  const q = new URLSearchParams(location.search), key = q.get('s') || q.get('id');
+  const m = key && await QRS.publicMenu(key).catch(() => null);
   if (!m) { document.getElementById('msg').textContent = 'This menu is not published.'; return; }
   let h = MenuGen.buildMenu(m);
-  if (m.badge !== false && (!m.plan || m.plan === 'free')) h = h.replace('</footer>', '<p style="margin-top:12px;font-size:12px;opacity:.7">Menu made with <a href="index.html" style="color:inherit">Menuloom</a></p></footer>');
+  if (!m.plan || m.plan === 'free') h = h.replace('</footer>', '<p style="margin-top:12px;font-size:12px;opacity:.7">Menu made with <a href="https://lawago23.github.io/menuloom/" style="color:inherit">Menuloom</a></p></footer>');
+  /* статистика и отзывы: события генератора -> сервер, без cookie */
+  const cfg = window.QRS_CONFIG, table = (q.get('table') || q.get('t') || '').slice(0, 12);
+  const hook = `<script>(function(){var U=${JSON.stringify(cfg.supabaseUrl + '/rest/v1/rpc/')},K=${JSON.stringify(cfg.supabaseAnonKey)},M=${JSON.stringify(m.id)},T=${JSON.stringify(table)};
+function rpc(f,b){try{fetch(U+f,{method:'POST',keepalive:true,headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){}}
+function tr(k,a){rpc('track',{mid:M,k:k,t:T||null,amt:a==null?null:a})}
+var seen='mlv-'+M;if(!sessionStorage.getItem(seen)){sessionStorage.setItem(seen,1);tr('view')}
+addEventListener('menuloom:cart',function(){tr('cart')});
+addEventListener('menuloom:order',function(e){tr('order',e.detail&&e.detail.sum)});
+addEventListener('menuloom:waiter',function(){tr('waiter')});addEventListener('menuloom:bill',function(){tr('bill')});
+addEventListener('menuloom:feedback',function(e){var d=e.detail||{};rpc('send_feedback',{mid:M,s:d.stars,b:d.text||'',t:T||null})});
+})()<\/script>`;
+  h = h.includes('</body>') ? h.replace('</body>', hook + '</body>') : h + hook;
+  if (table) h = h.replace('<head>', `<head><script>window.MENU_TABLE=${JSON.stringify(table)}<\/script>`);
   document.open(); document.write(h); document.close();
 })();
 </script></body></html>

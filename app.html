@@ -185,7 +185,7 @@ const ICON = {
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('is-on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('is-on'), 2600); }
 const plan = () => P[(U && U.plan) || 'free'];
 const initials = n => (n || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-const menuUrl = m => new URL('m.html?id=' + encodeURIComponent(m.id), location.href).href;
+const menuUrl = m => m.slug ? new URL('m/' + m.slug, location.href).href : new URL('m.html?id=' + encodeURIComponent(m.id), location.href).href;
 const html = (m) => MenuGen.buildMenu(m);
 function previewFrame(proj, cls = '') { const f = document.createElement('iframe'); f.className = cls; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.loading = 'lazy'; f.srcdoc = html(proj); return f; }
 function themeOk(id) { return !T[id].pro || plan().proTemplates; }
@@ -226,12 +226,12 @@ function renderAuth(mode = 'signin') {
 }
 
 /* ---------- оболочка ---------- */
-const VIEWS = { menus: 'Menus', templates: 'Templates', integrations: 'Integrations', plan: 'Plan & billing', account: 'Account' };
+const VIEWS = { menus: 'Menus', insights: 'Insights', templates: 'Templates', integrations: 'Integrations', plan: 'Plan & billing', account: 'Account' };
 function renderShell() {
   $('#root').innerHTML = `<div class="shell">
   <aside class="side" id="side"><a class="logo" href="index.html"><i></i>Menuloom</a>
     <nav class="nav" aria-label="Dashboard">
-      <a href="#menus" data-v="menus">${ICON.menus}Menus</a><a href="#templates" data-v="templates">${ICON.tpl}Templates</a>
+      <a href="#menus" data-v="menus">${ICON.menus}Menus</a><a href="#insights" data-v="insights">${ICON.plan}Insights</a><a href="#templates" data-v="templates">${ICON.tpl}Templates</a>
       <a href="#integrations" data-v="integrations">${ICON.int}Integrations</a><a href="#plan" data-v="plan">${ICON.plan}Plan & billing</a><a href="#account" data-v="account">${ICON.acc}Account</a></nav>
     <div class="side__plan" id="sideplan"></div></aside>
   <div class="main"><header class="top"><button class="btn btn--ghost btn--sm burger" id="burger" aria-label="Open navigation" aria-expanded="false">${ICON.burger}</button><h1 id="vtitle"></h1><span class="sp"></span><button class="btn btn--sm" id="install" type="button" hidden>Install app</button><button class="btn btn--ghost btn--sm" id="uitog" type="button" aria-label="Dark theme" aria-pressed="false">${ICON.moon}</button>
@@ -260,7 +260,34 @@ function route() {
   $$('.nav a').forEach(a => a.classList.toggle('is-on', a.dataset.v === (view === 'edit' ? 'menus' : view)));
   $('#vtitle').textContent = view === 'edit' ? 'Edit menu' : VIEWS[view];
   const el = $('#view'); el.className = 'view'; void el.offsetWidth;
-  ({ menus: vMenus, templates: vTemplates, integrations: vIntegrations, plan: vPlan, account: vAccount, edit: () => vEdit(id) })[view]();
+  ({ menus: vMenus, insights: vInsights, templates: vTemplates, integrations: vIntegrations, plan: vPlan, account: vAccount, edit: () => vEdit(id) })[view]();
+}
+
+/* ---------- статистика и отзывы ---------- */
+async function vInsights() {
+  const v = $('#view');
+  if (!QRS.LIVE) { v.innerHTML = '<div class="box"><h2>Insights</h2><p class="note">Sign in and publish a menu to see visits, orders and guest feedback.</p></div>'; return; }
+  const pub = MENUS.filter(x => x.published);
+  if (!pub.length) { v.innerHTML = '<div class="box"><h2>Insights</h2><p class="note">Publish a menu first. Then you see how many guests open it, add dishes and order.</p></div>'; return; }
+  const sel = location.hash.split('/')[1], m = pub.find(x => x.id === sel) || pub[0];
+  v.innerHTML = `<div class="row" style="margin-bottom:16px"><select class="input" id="in-m" style="max-width:320px" aria-label="Menu">${pub.map(x => `<option value="${x.id}"${x.id === m.id ? ' selected' : ''}>${esc(x.name || 'Menu')}</option>`).join('')}</select></div>
+    <div class="acc__stats" id="in-k"><div class="card"><span class="mono">Loading</span><b>…</b></div></div>
+    <div class="box" style="margin-top:16px"><h2>Last 30 days</h2><div id="in-ch" style="min-height:160px"></div></div>
+    <div class="box" style="margin-top:16px"><h2>Private feedback</h2><p class="note">Guests who gave 1–3 stars. Happy guests are sent to your Google reviews.</p><div id="in-fb"></div></div>`;
+  $('#in-m').onchange = e => { location.hash = 'insights/' + e.target.value; };
+  try {
+    const [rows, fb] = await Promise.all([QRS.menuStats(m.id), QRS.listFeedback()]);
+    const sum = k => rows.reduce((a, r) => a + (+r[k] || 0), 0), cur = m.currency || '€';
+    const views = sum('view'), orders = sum('order');
+    $('#in-k').innerHTML = [['Menu opens', views], ['Carts started', sum('cart')], ['WhatsApp orders', orders], ['Order value', sum('sum').toFixed(2).replace('.', ',') + ' ' + cur]]
+      .map(([k, n]) => `<div class="card"><span class="mono">${k}</span><b>${n}</b></div>`).join('');
+    const days = Array.from({ length: 30 }, (_, i) => { const d = new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10); const r = rows.find(x => String(x.day).slice(0, 10) === d) || {}; return { d, v: +r.view || 0, o: +r.order || 0 }; });
+    const max = Math.max(1, ...days.map(x => x.v));
+    $('#in-ch').innerHTML = views ? `<div style="display:flex;align-items:flex-end;gap:3px;height:140px" role="img" aria-label="Menu opens per day">${days.map(x => `<div title="${x.d}: ${x.v} opens, ${x.o} orders" style="flex:1;height:${Math.max(2, x.v / max * 100)}%;background:var(--accent,#38450f);opacity:${x.o ? 1 : .55};border-radius:3px 3px 0 0"></div>`).join('')}</div><p class="note" style="margin-top:8px">Darker bars: days with orders.</p>` : '<p class="note">No visits yet. Put the QR code on the tables and share the link.</p>';
+    const mine = fb.filter(f => f.menu_id === m.id);
+    $('#in-fb').innerHTML = mine.length ? mine.map(f => `<div class="conn" style="align-items:flex-start"><div><b>${'★'.repeat(f.stars)}${'☆'.repeat(5 - f.stars)}</b>${f.tbl ? ` <span class="pill">Table ${esc(f.tbl)}</span>` : ''}<div>${esc(f.body || '(no text)')}</div><div class="note">${new Date(f.created_at).toLocaleString()}</div></div><span class="sp"></span><button class="btn btn--ghost btn--sm" data-fb="${f.id}" type="button">Done</button></div>`).join('') : '<p class="note">No complaints so far.</p>';
+    $$('[data-fb]').forEach(b => b.onclick = async () => { await QRS.deleteFeedback(b.dataset.fb); b.closest('.conn').remove(); });
+  } catch (e) { $('#in-k').innerHTML = `<p class="note note--warn">${esc(e.message)}</p>`; }
 }
 
 /* ---------- меню ---------- */
@@ -305,6 +332,18 @@ function vEdit(id) {
         <div class="field"><label for="f-phone">Phone (call button)</label><input class="input" id="f-phone" data-k="phone" inputmode="tel"></div>
         <div class="field"><label for="f-wa">WhatsApp for orders ${p.whatsapp ? '' : '<span class="pill pill--pro">Pro</span>'}</label><input class="input" id="f-wa" data-k="whatsapp" inputmode="tel" ${p.whatsapp ? '' : 'disabled placeholder="Available on Pro"'}></div>
         <div class="field"><label for="f-cur">Currency</label><select class="input" id="f-cur" data-k="currency">${['€', '₴', '$', '£', 'zł', '₺'].map(c => `<option${c === m.currency ? ' selected' : ''}>${c}</option>`).join('')}</select></div></div></div>
+    <div class="box"><h2>Your cafe page</h2><p class="note">Shown above the menu. Fill only what you have.</p>
+      <div class="field"><label for="f-about">About (2–3 sentences)</label><textarea class="input" id="f-about" rows="3" placeholder="Family cafe since 2015. We roast our own coffee."></textarea></div>
+      <div class="g2"><div class="field"><label for="f-cover">Cover photo link</label><input class="input" id="f-cover" data-k="cover" placeholder="https://…jpg"></div>
+        <div class="field"><label for="f-maps">Google Maps link</label><input class="input" id="f-maps" data-k="mapsUrl" placeholder="https://maps.app.goo.gl/…"></div>
+        <div class="field"><label for="f-wifin">Wi-Fi name</label><input class="input" id="f-wifin" data-w="name"></div>
+        <div class="field"><label for="f-wifip">Wi-Fi password</label><input class="input" id="f-wifip" data-w="pass"></div>
+        <div class="field"><label for="f-ig">Instagram</label><input class="input" id="f-ig" data-so="instagram" placeholder="https://instagram.com/…"></div>
+        <div class="field"><label for="f-fb">Facebook</label><input class="input" id="f-fb" data-so="facebook"></div>
+        <div class="field"><label for="f-wolt">Wolt / Bolt / Glovo link</label><input class="input" id="f-wolt" data-dl="wolt"></div>
+        <div class="field"><label for="f-rev">Google review link</label><input class="input" id="f-rev" data-k="reviewUrl" placeholder="Happy guests go here"></div></div>
+      <div class="field"><label for="f-gal">Photo links, one per line (up to 6)</label><textarea class="input" id="f-gal" rows="3"></textarea></div>
+      <p class="note">Unhappy guests (1–3 stars) write to you privately: see Feedback in the menu list.</p></div>
     <div class="box"><div class="row"><h2>Languages</h2><span class="sp"></span><span class="mono">${m.langs.length}/${p.langs} on ${p.name}</span></div>
       <div class="row" id="langs">${Object.keys(LANGS).map(l => `<label class="chk${!m.langs.includes(l) && m.langs.length >= p.langs ? ' is-locked' : ''}"><input type="checkbox" value="${l}"${m.langs.includes(l) ? ' checked' : ''}>${LANGS[l].name}</label>`).join('')}</div></div>
     <div class="box"><div class="row"><h2>Dishes</h2><span class="sp"></span><div class="tabs" id="ltabs"></div></div>
@@ -317,10 +356,18 @@ function vEdit(id) {
       <div class="note" id="qrnote"></div>
       <div class="row">${QRS.LIVE ? `<button class="btn btn--sm" id="pub" type="button">${m.published ? 'Unpublish' : 'Publish online'}</button>` : ''}<button class="btn ${QRS.LIVE ? 'btn--ghost ' : ''}btn--sm" id="gh" type="button">${gh ? 'Publish to GitHub' : 'Connect GitHub'}</button><button class="btn btn--ghost btn--sm" id="dl-svg" type="button">Download QR</button></div>
       <div class="row"><button class="btn btn--ghost btn--sm" id="copy" type="button">Copy link</button><button class="btn btn--ghost btn--sm" id="dl-html" type="button">Export HTML</button><button class="btn btn--danger btn--sm" id="del" type="button">Delete</button></div></div></div>
+      ${QRS.LIVE ? `<div class="field" style="margin-top:12px"><label for="f-slug">Short link</label><div class="row" style="flex-wrap:nowrap"><span class="mono" style="white-space:nowrap">…/m/</span><input class="input" id="f-slug" value="${esc(m.slug || '')}" placeholder="kafe-ruta" maxlength="40" autocapitalize="off"><button class="btn btn--ghost btn--sm" id="slug-ok" type="button">Save</button></div></div>` : ''}
+      <div class="row" style="margin-top:8px"><button class="btn btn--ghost btn--sm" id="tables" type="button">QR codes for tables</button></div>
       ${p.badge ? '<p class="note">Free menus show a small Menuloom mark at the bottom.</p>' : ''}</div></aside></div>`;
   const set = (k, v) => { if (k === 'tag') m.tagline = { ...(m.tagline || {}), [m.primary]: v }; else m[k] = v; changed(); };
   $('#f-name').value = m.name || ''; $('#f-tag').value = (m.tagline || {})[m.primary] || ''; $('#f-hours').value = m.hours || ''; $('#f-addr').value = m.address || ''; $('#f-phone').value = m.phone || ''; $('#f-wa').value = p.whatsapp ? (m.whatsapp || '') : '';
   $$('.ed__form [data-k]').forEach(i => i.addEventListener('input', () => set(i.dataset.k, i.value)));
+  $('#f-cover').value = m.cover || ''; $('#f-maps').value = m.mapsUrl || ''; $('#f-rev').value = m.reviewUrl || '';
+  $('#f-about').value = (m.about || {})[m.primary] || ''; $('#f-about').oninput = e => { m.about = { ...(m.about || {}), [m.primary]: e.target.value }; changed(); };
+  $$('[data-w]').forEach(i => { i.value = (m.wifi || {})[i.dataset.w] || ''; i.oninput = () => { m.wifi = { ...(m.wifi || {}), [i.dataset.w]: i.value }; if (!m.wifi.name && !m.wifi.pass) delete m.wifi; changed(); }; });
+  $$('[data-so]').forEach(i => { i.value = (m.social || {})[i.dataset.so] || ''; i.oninput = () => { m.social = { ...(m.social || {}), [i.dataset.so]: i.value.trim() }; changed(); }; });
+  $$('[data-dl]').forEach(i => { i.value = (m.delivery || {})[i.dataset.dl] || ''; i.oninput = () => { m.delivery = { ...(m.delivery || {}), [i.dataset.dl]: i.value.trim() }; changed(); }; });
+  $('#f-gal').value = (m.gallery || []).join('\n'); $('#f-gal').oninput = e => { m.gallery = e.target.value.split('\n').map(x => x.trim()).filter(x => /^https?:\/\//.test(x)).slice(0, 6); changed(); };
   $('#f-lay').onchange = e => { m.layout = e.target.value || undefined; changed(); };
   $('#f-font').onchange = e => { m.fonts = e.target.value || undefined; changed(); };
   $('#langs').onchange = e => { const l = e.target.value; if (e.target.checked) { if (m.langs.length >= p.langs) { e.target.checked = false; toast(`${p.name} allows ${p.langs} languages`); return; } m.langs.push(l); m.texts[l] = m.texts[l] || ''; } else { if (m.langs.length === 1) { e.target.checked = true; return; } m.langs = m.langs.filter(x => x !== l); if (m.primary === l) m.primary = m.langs[0]; } vEdit(m.id); changed(); };
@@ -366,6 +413,18 @@ function vEdit(id) {
   draw(); stats();
 
   $('#copy').onclick = () => navigator.clipboard.writeText(liveUrl(m)).then(() => toast('Link copied'));
+  const so = $('#slug-ok'); if (so) so.onclick = async () => { const v = $('#f-slug').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    const old = m.slug; m.slug = v; try { await QRS.saveMenu(m); $('#f-slug').value = v; $('#qr').innerHTML = qrSvg(liveUrl(m)); toast(v ? 'Short link saved' : 'Short link removed'); } catch (e) { m.slug = old; toast(e.message); } };
+  $('#tables').onclick = () => { const d = $('#dlg'); d.style.maxWidth = '440px';
+    d.innerHTML = `<h2 style="margin:0 0 8px;font-weight:500">QR codes for tables</h2><p class="note" style="margin-bottom:12px">Each table gets its own code. Orders and waiter calls show the table number.</p>
+      <div class="field"><label for="tb-n">Number of tables</label><input class="input" id="tb-n" type="number" min="1" max="60" value="10"></div>
+      <div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn btn--ghost" value="no" type="button">Cancel</button><button class="btn" value="yes" type="button">Open print sheet</button></div>`;
+    d.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target === d) d.close(); return; }
+      if (b.value === 'yes') { const n = Math.max(1, Math.min(60, +$('#tb-n').value || 1)), u = liveUrl(m), w = window.open('', '_blank'); if (!w) return toast('Allow pop-ups to print');
+        const cells = Array.from({ length: n }, (_, i) => `<div class="c">${qrSvg(u + (u.includes('?') ? '&' : '?') + 'table=' + (i + 1))}<b>${esc(m.name || 'Menu')}</b><span>Table ${i + 1}</span></div>`).join('');
+        w.document.write(`<!doctype html><meta charset="utf-8"><title>Table QR codes</title><style>body{font:14px system-ui;margin:16px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.c{border:1px dashed #bbb;padding:14px;text-align:center;display:grid;gap:4px;break-inside:avoid}.c svg{width:100%;height:auto}b{font-size:15px}@media print{body{margin:0}}</style><div class="g">${cells}</div><script>setTimeout(function(){print()},400)<\/script>`); w.document.close(); }
+      if (b.value) d.close(); };
+    d.showModal(); };
   $('#dl-svg').onclick = () => dl(slug(m.name) + '-qr.svg', qrSvg(liveUrl(m)), 'image/svg+xml');
   $('#dl-html').onclick = () => dl(slug(m.name) + '.html', html(m), 'text/html');
   if ($('#pub')) $('#pub').onclick = () => { m.published = !m.published; $('#pub').textContent = m.published ? 'Unpublish' : 'Publish online'; changed(true); toast(m.published ? 'Live: the QR opens on any phone' : 'Menu unpublished'); };

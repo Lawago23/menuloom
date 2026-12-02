@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Menuloom</title>
+<script>
+/* короткие ссылки: /menuloom/m/<slug>[?table=5] -> m.html?s=<slug> */
+(function(){var p=location.pathname,i=p.indexOf('/m/');if(i>=0){var slug=p.slice(i+3).replace(/\/+$/,'');if(slug){var base=p.slice(0,i+1),q=location.search?'&'+location.search.slice(1):'';location.replace(base+'m.html?s='+encodeURIComponent(slug)+q);return}}})();
+</script>
+<style>body{margin:0;font:17px system-ui;display:grid;place-items:center;min-height:100vh;background:#ecebe7;color:#38450f;text-align:center}a{color:inherit}</style></head>
+<body><main><h1 style="font-weight:500">Page not found</h1><p><a href="/menuloom/">Back to Menuloom</a></p></main></body></html>
