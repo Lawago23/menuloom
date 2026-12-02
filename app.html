@@ -161,6 +161,7 @@ html[data-ui=dark] .input{background:#171b11}html[data-ui=dark] .phone,html[data
 <script src="js/themes-lib.js"></script>
 <script src="js/demos.js"></script>
 <script src="js/core.js"></script>
+<script src="js/photo-menu.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = MenuGen.esc, P = QRS.PLANS, T = MenuGen.THEMES, LANGS = MenuGen.LANGS;
@@ -299,7 +300,7 @@ function vEdit(id) {
       <div class="row" id="langs">${Object.keys(LANGS).map(l => `<label class="chk${!m.langs.includes(l) && m.langs.length >= p.langs ? ' is-locked' : ''}"><input type="checkbox" value="${l}"${m.langs.includes(l) ? ' checked' : ''}>${LANGS[l].name}</label>`).join('')}</div></div>
     <div class="box"><div class="row"><h2>Dishes</h2><span class="sp"></span><div class="tabs" id="ltabs"></div></div>
       <div class="row"><div class="tabs" role="group" aria-label="Editor mode"><button class="tab" data-mode="table" type="button">Table</button><button class="tab" data-mode="text" type="button">Text</button></div><span class="sp"></span>
-        <button class="btn btn--ghost btn--sm" id="paste" type="button">Paste from Excel or Sheets</button></div>
+        <button class="btn btn--sm" id="photo" type="button">From a photo</button><button class="btn btn--ghost btn--sm" id="paste" type="button">Paste from Excel or Sheets</button></div>
       <div id="dishes"></div><p class="note" id="stats"></p></div>
   </div>
   <aside class="ed__side"><div class="phone" id="phone"></div>
@@ -351,6 +352,7 @@ function vEdit(id) {
   const stats = () => { const st = MenuGen.parseMenu(m.texts[m.primary]); $('#stats').textContent = `${st.length} sections · ${st.reduce((a, s) => a + s.dishes.length, 0)} dishes`; };
   $('#ltabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { lang = b.dataset.l; draw(); } };
   $$('[data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; localStorage.setItem('qrs-edmode', mode); draw(); });
+  $('#photo').onclick = () => photoDlg(lang, rows => { m.texts[lang] = ((m.texts[lang] || '').trim() + '\n' + rows).trim(); changed(); draw(); stats(); });
   $('#paste').onclick = () => pasteDlg(rows => { m.texts[lang] = ((m.texts[lang] || '').trim() + '\n' + rows).trim(); changed(); draw(); });
   draw(); stats();
 
@@ -385,6 +387,24 @@ function pasteDlg(done) {
   const conv = t => t.split(/\r?\n/).map(l => l.split('\t').map(c => c.trim())).filter(c => c.some(Boolean)).map(c => { const f = c.filter(Boolean); if (f.length === 1 && !/\d/.test(f[0])) return '## ' + f[0]; const price = c.find((x, i) => i > 0 && /^\d+([.,]\d{1,2})?\s*[€₴$£]?$/.test(x)) || ''; const rest = c.filter(x => x && x !== price); return `${rest[0] || ''} | ${rest.slice(1).join(', ')} | ${price}`; }).join('\n');
   d.querySelector('#pz').oninput = e => { const r = conv(e.target.value); $('#pzn').textContent = r ? r.split('\n').filter(l => !l.startsWith('##')).length + ' dishes found' : ''; };
   d.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target === d) d.close(); return; } if (b.value === 'yes') { const r = conv(d.querySelector('#pz').value); if (r) done(r); } d.close(); };
+  d.showModal();
+}
+function photoDlg(lang, done) {
+  const d = $('#dlg'); d.style.maxWidth = '560px';
+  d.innerHTML = `<h2 style="margin:0 0 8px;font-weight:500">Menu from a photo</h2><p class="note" style="margin-bottom:12px">Take a straight, well-lit photo of one page. The text is read in your browser, nothing is uploaded.</p>
+    <label class="btn" style="justify-self:start">Choose or take a photo<input type="file" id="ph-f" accept="image/*" capture="environment" hidden></label>
+    <div id="ph-s" style="margin-top:14px;display:grid;gap:10px"></div>
+    <div class="row" style="margin-top:14px"><span class="note" id="ph-n"></span><span class="sp"></span><button class="btn btn--ghost" value="no" type="button">Cancel</button><button class="btn" value="yes" type="button" id="ph-ok" disabled>Add dishes</button></div>`;
+  d.querySelector('#ph-f').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return; const st = $('#ph-s');
+    st.innerHTML = '<div class="meter"><i id="ph-p" style="width:3%"></i></div><p class="note">Reading the menu… the first time takes a little longer.</p>';
+    try { const r = await PhotoMenu.photoToMenu(f, lang, p => { const b = $('#ph-p'); if (b) b.style.width = Math.max(3, p * 100) + '%'; });
+      const n = r.menu.split('\n').filter(l => l && !l.startsWith('##')).length;
+      st.innerHTML = `<textarea class="input" id="ph-t" style="min-height:220px" aria-label="Found dishes">${esc(r.menu)}</textarea><p class="note">Check names and prices, fix anything the photo got wrong.</p>`;
+      $('#ph-n').textContent = n ? n + ' dishes found' : 'No prices found: try a sharper photo'; $('#ph-ok').disabled = !n;
+    } catch (err) { st.innerHTML = `<p class="note note--warn">${esc(err.message)}</p>`; }
+  };
+  d.onclick = e => { const b = e.target.closest('button'); if (!b) { if (e.target === d) d.close(); return; } if (b.value === 'yes') { const t = $('#ph-t'); if (t && t.value.trim()) done(t.value.trim()); } if (b.value) d.close(); };
   d.showModal();
 }
 function confirmDlg(text, ok) {
@@ -462,7 +482,7 @@ function vTemplates() {
 /* ---------- тариф ---------- */
 function vPlan() {
   const p = plan(), langsMax = Math.max(0, ...MENUS.map(m => m.langs.length));
-  const feats = { free: ['1 menu with 3 languages', '8 templates, all 13 layouts and 9 font pairs', 'WhatsApp orders from the cart', 'Table editor, paste from Excel', 'Publish to your GitHub, QR download', 'Small Menuloom mark'], pro: ['3 menus: main, breakfast, bar', 'All 7 languages', 'All 114 templates and 74 palettes', 'Sold-out switch from your phone', 'No Menuloom mark', '€79 a year: 3 months free'], business: ['15 menus for branches', 'Everything in Pro', 'Your own domain', 'We build your full website: 149 € once', 'Priority help'] };
+  const feats = { free: ['1 menu with 3 languages', '8 templates, all 13 layouts and 9 font pairs', 'WhatsApp orders from the cart', 'Menu from a photo, Excel or a table', 'Publish to your GitHub, QR download', 'Small Menuloom mark'], pro: ['3 menus: main, breakfast, bar', 'All 7 languages', 'All 114 templates and 74 palettes', 'Sold-out switch from your phone', 'No Menuloom mark', '€79 a year: 3 months free'], business: ['15 menus for branches', 'Everything in Pro', 'Your own domain', 'We build your full website: 149 € once', 'Priority help'] };
   $('#view').innerHTML = `<div class="usage">
     <div class="card"><span class="mono">Menus</span><b>${MENUS.length} / ${p.menus}</b><div class="meter${MENUS.length >= p.menus ? ' is-full' : ''}"><i style="width:${Math.min(100, MENUS.length / p.menus * 100)}%"></i></div></div>
     <div class="card"><span class="mono">Languages per menu</span><b>${langsMax} / ${p.langs}</b><div class="meter"><i style="width:${Math.min(100, langsMax / p.langs * 100)}%"></i></div></div>
