@@ -369,5 +369,9 @@ window.QRS_RU = {
 "Retro diner": "Ретро-дайнер",
 "Fast-food kiosk": "Киоск фастфуда",
 "Cinema intro": "Кино-вступление",
-"Your name huge over a video that plays as guests scroll, like a brand film.": "Огромное название поверх видео, которое идёт вместе со скроллом, как фильм бренда."
+"Your name huge over a video that plays as guests scroll, like a brand film.": "Огромное название поверх видео, которое идёт вместе со скроллом, как фильм бренда.",
+"Wine list": "Винная карта",
+"Street stickers": "Стрит-стикеры",
+"Accordion": "Аккордеон",
+"Zen": "Дзен"
 };
